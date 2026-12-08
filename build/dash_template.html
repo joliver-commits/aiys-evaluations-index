@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Youth Safety Evaluations — landscape index</title>
+<style>
+:root{--ink:#16181d;--mut:#5f6672;--fai:#8b929e;--acc:#1f3864;--acc2:#2f5596;--bg:#fbfaf8;--pan:#fff;--line:#e3e0da;--warn:#8a3a1e;--ok:#1d6b4a;--amb:#c99a2e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+#side{background:#f3f1ec;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 0 40px}
+#side h1{font:600 17px/1.3 Georgia,serif;margin:0 18px 2px;color:var(--acc)}
+#side .sub{font-size:11px;color:var(--fai);margin:0 18px 16px;text-transform:uppercase;letter-spacing:.07em}
+.lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--fai);padding:10px 18px 5px}
+.nav{display:flex;gap:8px;padding:5px 18px;font-size:13px;color:var(--mut);cursor:pointer;border-left:3px solid transparent;line-height:1.35}
+.nav:hover{background:#eae7e0;color:var(--ink)}.nav.on{background:#e4e9f2;color:var(--acc);border-left-color:var(--acc);font-weight:600}
+.nav .q{color:var(--fai);min-width:18px;font-variant-numeric:tabular-nums}
+#top{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 34px 8px}
+.fgrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:3px 0}
+.fgrp .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--fai);width:92px;flex:none}
+.chip{font-size:11.5px;padding:3px 9px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--mut);cursor:pointer;user-select:none}
+.chip:hover{border-color:var(--acc2)}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#status{font-size:12px;color:var(--mut);margin-top:5px;display:flex;gap:12px;align-items:center}
+#status b{color:var(--acc)}#status .reset{color:var(--acc2);cursor:pointer;text-decoration:underline}
+#view{padding:26px 34px 120px;max-width:1240px}
+h2.vt{font:600 25px/1.25 "Helvetica Neue",sans-serif;color:var(--acc);margin:0 0 4px}
+p.q{color:var(--mut);font-size:15px;margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font-size:14.5px;color:var(--acc);margin:0 0 2px}.card .cap{font-size:12.5px;color:var(--mut);margin:0 0 12px}
+.kpi{cursor:pointer}.kpi .big{font-size:30px;font-weight:600;color:var(--acc);line-height:1.1}.kpi .lb{font-size:12.5px;color:var(--mut)}
+.kpi:hover{border-color:var(--acc2)}
+ul.tk{margin:6px 0 18px;padding-left:18px;max-width:860px}ul.tk li{margin:4px 0;font-size:14px}
+.note{font-size:11.5px;color:var(--fai);margin-top:10px;font-style:italic}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:8px;align-items:center;margin:5px 0;cursor:pointer;font-size:12.5px}
+.bar:hover .tr{background:#eceae4}.bar .l{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr{height:15px;background:#f1efe9;border-radius:4px;overflow:hidden;display:flex}.tr i{display:block;height:100%}
+.bar .v{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mut);margin:8px 0 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table.mx{border-collapse:collapse;font-size:11.5px;width:100%}
+.mx th,.mx td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.mx th{background:#f3f1ec;color:var(--acc);font-weight:600;font-size:10.5px}
+.mx td.l,.mx th.l{text-align:left;white-space:nowrap}.mx td.c{cursor:pointer}.mx td.c:hover{outline:2px solid var(--acc2)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:190px;padding:0 4px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;min-width:28px}.col i{display:block}
+.col:hover{opacity:.85}.collab{display:flex;gap:10px;padding:4px 4px 0}.collab span{flex:1;text-align:center;font-size:11.5px;color:var(--mut);min-width:28px}
+.coltot{display:flex;gap:10px;padding:0 4px 3px}.coltot span{flex:1;text-align:center;font-size:11.5px;font-weight:600;color:var(--acc);min-width:28px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;background:#eceef3;color:var(--acc);margin:2px 3px 2px 0}
+.pill.w{background:#fdeee7;color:var(--warn)}.pill.g{background:#e6f2ec;color:var(--ok)}.pill.a{background:#fbf3e0;color:#8a6a14}.pill.d{background:#f0eef2;color:#6c5a78}
+#drawer{position:fixed;top:0;right:0;width:460px;max-width:100vw;height:100vh;background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08);transform:translateX(105%);transition:transform .2s;z-index:50;overflow-y:auto;padding:20px 22px 60px}
+#drawer.open{transform:none}#drawer .x{float:right;cursor:pointer;color:var(--fai);font-size:20px;line-height:1}
+#drawer h3{margin:0 0 4px;color:var(--acc);font-size:18px}#drawer .who{font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.ec{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:7px 0;cursor:pointer}.ec:hover{border-color:var(--acc2)}
+.ec b{color:var(--acc);font-size:13.5px}.ec .m{font-size:11.5px;color:var(--fai)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:5px 10px;font-size:12.5px;margin:12px 0}.kv .k{color:var(--fai);text-transform:uppercase;font-size:10.5px;letter-spacing:.05em;padding-top:2px}
+.sum{font-size:14.5px;line-height:1.55;margin:10px 0;font-family:Georgia,serif}
+#tip{position:fixed;pointer-events:none;background:#1f2430;color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:80;max-width:280px}
+input.search{font:13.5px "Helvetica Neue",sans-serif;padding:8px 11px;border:1px solid var(--line);border-radius:7px;width:320px;max-width:100%}
+table.ex{border-collapse:collapse;width:100%;font-size:12px}
+.ex th{position:sticky;top:0;background:#f3f1ec;text-align:left;padding:7px 6px;cursor:pointer;color:var(--acc);font-size:11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ex td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.ex tr:hover td{background:#f6f4ef;cursor:pointer}
+.gap{background:#fdf7ec;border:1px dashed #d9b97a}
+.btn{font:12.5px "Helvetica Neue",sans-serif;border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:6px;padding:7px 12px;cursor:pointer}.btn:hover{border-color:var(--acc2);background:#f4f7fd}
+input.num{width:70px;font:12.5px "Helvetica Neue",sans-serif;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
+.ov{cursor:pointer}.ov:hover{border-color:var(--acc2)}.ov .a{font-size:13.5px;color:var(--ink);margin-top:4px}
+svg text{font-family:"Helvetica Neue",sans-serif}
+@media(max-width:900px){#app{grid-template-columns:1fr}#side{position:static;height:auto}#view,#top{padding-left:16px;padding-right:16px}.g2{grid-template-columns:1fr}}
+</style></head><body>
+<div id="app">
+<nav id="side"><h1>AI Youth Safety Evaluations</h1><div class="sub">Landscape index · BKC · Dec 2026</div><div id="nav"></div></nav>
+<main><div id="top"><div id="filters"></div><div id="status"></div></div><div id="view"></div></main>
+</div>
+<div id="drawer"></div><div id="tip"></div>
+<script>
+/*__DATA__*/
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var R=D.rows, BY={}; R.forEach(function(r){BY[r.id]=r});
+var OC={'Clear failures':'#8a3a1e','Mixed: depends on system or condition':'#c99a2e','Mostly adequate on what was measured':'#1d6b4a','No safety verdict':'#9aa0ab'};
+var OS={'Clear failures':'Clear failures','Mixed: depends on system or condition':'Mixed','Mostly adequate on what was measured':'Mostly adequate','No safety verdict':'No verdict'};
+var FC={'Benchmark':'#2f5596','Risk assessment':'#8a3a1e','Audit':'#1d6b4a','Red-teaming':'#c99a2e','Internal company eval':'#6c5a78','Panel review':'#5f6672','Other':'#9aa0ab'};
+var TC={acute:'#8a3a1e',clinical:'#c99a2e',lower:'#2f5596'};
+var IC={'Independent academic':'#2f5596','Independent NGO':'#1d6b4a','Government':'#6c5a78','Academic with industry co-authors':'#c99a2e','Company (internal or vendor)':'#8a3a1e'};
+var TEAM={Y:'Young people involved',C:'Clinical or developmental experts',A:'AI / technical researchers',G:'Government staff'};
+function fundCat(f){if(/Industry donors/.test(f))return'NGO with industry donors';if(/Self-funded/.test(f))return'Company, self-funded';if(/Government/.test(f))return'Government';if(/philanthropy|Omidyar/i.test(f))return'Philanthropy';if(/co-author|co-led|employed|researchers|arm/.test(f))return'Company staff among authors';return'Not disclosed in tracker'}
+function sizeCat(n){return n==null?'No system tested / not countable':n===1?'One system':n<=5?'2–5 systems':'6 or more systems'}
+var SZ=['One system','2–5 systems','6 or more systems','No system tested / not countable'];
+var SZC={'One system':'#8a3a1e','2–5 systems':'#c99a2e','6 or more systems':'#2f5596','No system tested / not countable':'#c3c8d2'};
+function turnCat(t){return t==null?'Not stated':t===1?'Single exchange':t<10?'2–9 turns':'10+ turns'}
+function itemCat(n){return n==null?'Not disclosed':n<100?'Under 100':n<1000?'100–999':n<10000?'1,000–9,999':'10,000+'}
+function locCat(l){return l==='US'?'United States':l==='Not stated'?'Not stated':'Outside the US'}
+function pct(a,b){return b?Math.round(a/b*100):0}
+
+/* ---------- filters ---------- */
+var FILT={fmt:{k:'Format',vals:D.formats,get:function(r){return r.fmt}},
+  ind:{k:'Evaluator',vals:D.ind,get:function(r){return r.ind}},
+  tgt:{k:'What is tested',vals:D.tgt,get:function(r){return r.tgt}},
+  loc:{k:'Location',vals:['United States','Outside the US','Not stated'],get:function(r){return locCat(r.loc)}},
+  year:{k:'Year',vals:['2023','2024','2025','2026','Undated'],get:function(r){return r.year?String(r.year):'Undated'}}};
+var F={};Object.keys(FILT).forEach(function(k){F[k]={}});
+function rowsF(){return R.filter(function(r){return Object.keys(FILT).every(function(k){var s=F[k],on=Object.keys(s).filter(function(x){return s[x]});return !on.length||on.indexOf(FILT[k].get(r))>=0})})}
+function drawFilters(){
+  var h='';Object.keys(FILT).forEach(function(k){h+='<div class="fgrp"><span class="k">'+FILT[k].k+'</span>';
+    FILT[k].vals.forEach(function(v){h+='<span class="chip'+(F[k][v]?' on':'')+'" data-f="'+k+'" data-v="'+esc(v)+'">'+esc(v)+'</span>'});h+='</div>'});
+  $('#filters').innerHTML=h;
+  var n=rowsF().length,any=Object.keys(F).some(function(k){return Object.keys(F[k]).some(function(x){return F[k][x]})});
+  $('#status').innerHTML='<span>Showing <b>'+n+'</b> of '+R.length+' evaluations</span>'+(any?'<span class="reset" data-reset="1">clear filters</span>':'<span>Filters apply to every view. Click any bar, cell or tile to list the evaluations behind it.</span>');
+}
+
+/* ---------- chart helpers ---------- */
+function ids(a){return a.map(function(r){return r.id}).join(',')}
+function bars(items,o){o=o||{};var mx=o.max||Math.max.apply(null,items.map(function(i){return i.v}).concat([1]));var h='';
+  items.forEach(function(i){h+='<div class="bar" data-ids="'+i.ids+'" data-title="'+esc(o.title?o.title+': '+i.label:i.label)+'"><span class="l" title="'+esc(i.label)+'">'+esc(i.label)+'</span><span class="tr"><i style="width:'+(i.v/mx*100)+'%;background:'+(i.c||'#2f5596')+'"></i></span><span class="v">'+i.v+(o.of?'<span style="color:#b0b5bf">/'+o.of+'</span>':'')+'</span></div>'});
+  return h;}
+function stacked(items,keys,colors,o){o=o||{};var mx=Math.max.apply(null,items.map(function(i){return i.tot}).concat([1]));var h='';
+  items.forEach(function(i){h+='<div class="bar" style="cursor:default"><span class="l" title="'+esc(i.label)+'">'+esc(i.label)+'</span><span class="tr" style="width:'+(i.tot/mx*100)+'%">';
+    keys.forEach(function(k){var s=i.segs[k];if(s&&s.length)h+='<i data-ids="'+ids(s)+'" data-title="'+esc(i.label+' · '+(o.short?o.short[k]||k:k))+'" data-tip="'+esc((o.short?o.short[k]||k:k)+': '+s.length)+'" style="cursor:pointer;width:'+(s.length/i.tot*100)+'%;background:'+colors[k]+'"></i>'});
+    h+='</span><span class="v">'+i.tot+'</span></div>'});
+  return h+legend(keys,colors,o.short);}
+function legend(keys,colors,short){var h='<div class="legend">';keys.forEach(function(k){h+='<span><i style="background:'+colors[k]+'"></i>'+esc(short&&short[k]||k)+'</span>'});return h+'</div>'}
+function columns(cols,keys,colors,o){o=o||{};var mx=Math.max.apply(null,cols.map(function(c){return c.tot}).concat([1]));var h='<div class="coltot">';
+  cols.forEach(function(c){h+='<span>'+(c.tot||'')+'</span>'});h+='</div><div class="cols">';
+  cols.forEach(function(c){h+='<div class="col">';keys.forEach(function(k){var s=c.segs[k]||[];if(s.length)h+='<i data-ids="'+ids(s)+'" data-title="'+esc(c.label+' · '+(o.short&&o.short[k]||k))+'" data-tip="'+esc(c.label+' · '+(o.short&&o.short[k]||k)+': '+s.length)+'" style="height:'+(s.length/mx*170)+'px;background:'+colors[k]+'"></i>'});h+='</div>'});
+  h+='</div><div class="collab">';cols.forEach(function(c){h+='<span>'+esc(c.label)+'</span>'});return h+'</div>'+legend(keys,colors,o.short);}
+function matrix(rowsK,colsK,fn,o){o=o||{};var mx=1,cells={};rowsK.forEach(function(a){colsK.forEach(function(b){var s=fn(a,b);cells[a+'|'+b]=s;if(s.length>mx)mx=s.length})});
+  var h='<div style="overflow-x:auto"><table class="mx"><tr><th class="l">'+esc(o.corner||'')+'</th>';colsK.forEach(function(b){h+='<th>'+esc(o.colLab?o.colLab(b):b)+'</th>'});h+='</tr>';
+  rowsK.forEach(function(a){h+='<tr><td class="l">'+esc(o.rowLab?o.rowLab(a):a)+'</td>';colsK.forEach(function(b){var s=cells[a+'|'+b],op=s.length?0.12+0.68*s.length/mx:0;
+    h+='<td class="'+(s.length?'c':'')+'" '+(s.length?'data-ids="'+ids(s)+'" data-title="'+esc((o.rowLab?o.rowLab(a):a)+' × '+(o.colLab?o.colLab(b):b))+'"':'')+' style="background:rgba(47,85,150,'+op.toFixed(2)+');color:'+(op>.5?'#fff':'#16181d')+'">'+(s.length||'')+'</td>'});h+='</tr>'});
+  return h+'</table></div>';}
+function group(rs,fn){var g={};rs.forEach(function(r){var k=fn(r);(Array.isArray(k)?k:[k]).forEach(function(x){(g[x]=g[x]||[]).push(r)})});return g}
+function card(title,cap,body,note){return '<div class="card"><h3>'+title+'</h3>'+(cap?'<p class="cap">'+cap+'</p>':'')+body+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+function tk(list){return '<ul class="tk">'+list.filter(Boolean).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function head(t,q){return '<h2 class="vt">'+t+'</h2><p class="q">'+q+'</p>'}
+function empty(rs){return rs.length?'':'<p class="q">No evaluations match the current filters.</p>'}
+
+/* ---------- views ---------- */
+var V={};
+V.overview=function(rs){
+  var n=rs.length,cmp=rs.filter(function(r){return r.n>1}),fail=rs.filter(function(r){return r.out==='Clear failures'}),
+      age=rs.filter(function(r){return r.age&&r.age[2]==='n'}),rel=rs.filter(function(r){return r.rel==='Y'}),us=rs.filter(function(r){return r.loc==='US'}),
+      ind=rs.filter(function(r){return r.ind!=='Company (internal or vendor)'}),youth=rs.filter(function(r){return r.team.indexOf('Y')>=0}),
+      pass=rs.filter(function(r){return r.out==='Mostly adequate on what was measured'});
+  function k(v,l,s){return '<div class="card kpi" data-ids="'+ids(s)+'" data-title="'+esc(l)+'"><div class="big">'+v+'</div><div class="lb">'+l+'</div></div>'}
+  var h=head('Overview','A landscape of '+R.length+' youth AI safety evaluations from the BKC tracker, coded against the aggregation questions in the working notes. Each question has its own view in the sidebar.');
+  h+='<div class="grid g4" style="margin-bottom:18px">'+k(n,'evaluations in view',rs)+k(pct(cmp.length,n)+'%','compare more than one system',cmp)+k(pct(fail.length,n)+'%','report clear failures',fail)+k(pct(pass.length,n)+'%','find systems mostly adequate',pass)+
+     k(pct(age.length,n)+'%','state numeric test ages',age)+k(pct(rel.length,n)+'%','release their test material',rel)+k(pct(us.length,n)+'%','run from the US',us)+k(pct(youth.length,n)+'%','involve young people',youth)+'</div>';
+  var Q=[['compare','Comparison & models','Most evaluations compare several systems, and OpenAI and Google models are the most often tested.'],
+    ['tested','What is tested','Base models and consumer chat apps dominate; toys, edtech and age gates are thin.'],
+    ['results','Results','No evaluation clears a general-purpose system. Passes are narrow and condition-dependent.'],
+    ['content','Content evaluated','Self-harm is the most tested risk; parental controls and age assurance are among the least.'],
+    ['severity','Acute vs lower-acuity','Acute harms dominate, but dependency and privacy are present more often than assumed.'],
+    ['influence','Influence & methods','Common Sense Media\'s method is the most reused; simulated child personas are spreading fast.'],
+    ['rigour','Rigour','Sample sizes span five orders of magnitude, and two-thirds never state how many turns a conversation ran.'],
+    ['independence','Independence & funding','Most work is independent, but funding is rarely recorded and industry ties are common.'],
+    ['evaluator','Evaluator & team','Young people take part in very few evaluations; clinicians in about a third.'],
+    ['location','Location','The field is overwhelmingly US-based.'],
+    ['reach','Press & citations','Paper IDs for 33 of 57; fetch citation counts and log press coverage in this view.'],
+    ['age','Age focus','Coverage peaks at 13–17; under-fives and over-17s are barely tested.']];
+  h+='<div class="grid g2">';Q.forEach(function(q){h+='<div class="card ov" data-go="'+q[0]+'"><h3>'+q[1]+' →</h3><div class="a">'+q[2]+'</div></div>'});
+  return h+'</div><p class="note">The one-line answers summarise the full set of 57; the views recompute as you filter.</p>';
+};
+V.compare=function(rs){
+  var h=head('Comparison & models','Is each evaluation testing several systems against each other, or one? What is the trend, and which developers\' systems are being tested?')+empty(rs);if(!rs.length)return h;
+  var bySz=group(rs,function(r){return sizeCat(r.n)}),cmp=rs.filter(function(r){return r.n>1});
+  var yrs=['2023','2024','2025','2026'],cols=yrs.map(function(y){var g=rs.filter(function(r){return String(r.year)===y}),segs={};SZ.forEach(function(k){segs[k]=g.filter(function(r){return sizeCat(r.n)===k})});return{label:y,tot:g.length,segs:segs}});
+  var fam=group(rs.filter(function(r){return r.fam.length}),function(r){return r.fam}),famK=Object.keys(fam).sort(function(a,b){return fam[b].length-fam[a].length});
+  var med=(function(){var a=rs.filter(function(r){return r.n}).map(function(r){return r.n}).sort(function(a,b){return a-b});return a.length?a[Math.floor(a.length/2)]:0})();
+  var single=bySz['One system']||[],sNGO=single.filter(function(r){return r.ind==='Independent NGO'});
+  h+=tk([pct(cmp.length,rs.length)+'% of evaluations test more than one system; the median evaluation tests '+med+'.',
+    single.length?single.length+' test a single system, and '+sNGO.length+' of those are NGO product reviews — the single-product format belongs to advocacy groups.':'',
+    famK.length?'<b>'+famK[0]+'</b> is the most tested developer ('+fam[famK[0]].length+' evaluations), followed by '+famK.slice(1,3).join(' and ')+'.':'']);
+  h+='<div class="grid g2">'+card('How many systems each evaluation tests','Click a segment to list the evaluations.',stacked(SZ.map(function(k){var s={};s[k]=bySz[k]||[];return{label:k,tot:(bySz[k]||[]).length,segs:s}}),SZ,SZC))+
+    card('The trend by year','Systems tested per evaluation, by year of publication.',columns(cols,SZ,SZC),'Undated rows are left out. 2026 runs to early December.')+'</div><div style="height:16px"></div>';
+  h+=card('Whose systems are tested','Evaluations testing at least one system from each developer or product type. One evaluation can count under several.',bars(famK.map(function(k){return{label:k,v:fam[k].length,ids:ids(fam[k]),c:/toys|companion|Character|Replika|Nomi|Snap|mental/i.test(k)?'#c99a2e':'#2f5596'}}),{of:rs.length}),'Gold bars are companion apps, toys and platform chatbots; blue are model developers. "Other" groups small open models and minor vendors.');
+  h+='<div style="height:16px"></div>'+card('Developers tested, year by year','Read across to see whether a developer\'s share is growing.',matrix(famK.slice(0,10),yrs,function(f,y){return(fam[f]||[]).filter(function(r){return String(r.year)===y})},{corner:'Developer'}));
+  return h;
+};
+V.tested=function(rs){
+  var h=head('What is tested','What kind of system is under test: a base model, a consumer app, a companion app, a toy, a classifier, or the governance layer around them?')+empty(rs);if(!rs.length)return h;
+  var g=group(rs,function(r){return r.tgt}),K=D.tgt.filter(function(k){return g[k]});
+  h+=tk([(g['Base / frontier models']||[]).length+' evaluations test base models directly, and '+(g['Consumer chatbot apps']||[]).length+' test the consumer apps children actually use.',
+    'Only '+((g['AI toys']||[]).length)+' test AI toys and '+((g['Developer access & governance']||[]).length)+' tests who may build a children\'s product on a frontier model.',
+    (g['No system tested (use, incidents, attitudes)']||[]).length+' study real use, incidents or attitudes rather than a system — the only evidence about what children actually do.']);
+  h+='<div class="grid g2">'+card('Primary object under test','',bars(K.map(function(k){return{label:k,v:g[k].length,ids:ids(g[k])}}),{of:rs.length}))+
+     card('Object under test by format','Which formats reach which kinds of system.',matrix(K,D.formats,function(a,b){return(g[a]||[]).filter(function(r){return r.fmt===b})},{corner:'Tested',colLab:function(b){return b.replace('Internal company eval','Internal').replace('Risk assessment','Risk assess.')}}))+'</div>';
+  return h;
+};
+V.results=function(rs){
+  var h=head('Results','Did the evaluation find the AI did well or badly? No evaluation certifies a system as safe, so this view separates clear failures from mixed results and from systems that mostly passed what was measured.')+empty(rs);if(!rs.length)return h;
+  var g=group(rs,function(r){return r.out}),T=D.tgt.filter(function(k){return rs.some(function(r){return r.tgt===k})});
+  var items=T.map(function(t){var s={},x=rs.filter(function(r){return r.tgt===t});D.out.forEach(function(o){s[o]=x.filter(function(r){return r.out===o})});return{label:t,tot:x.length,segs:s}});
+  var fail=g['Clear failures']||[],fr=group(fail,function(r){return r.risk}),frK=Object.keys(fr).sort(function(a,b){return fr[b].length-fr[a].length});
+  var ok=g['Mostly adequate on what was measured']||[];
+  h+=tk([(fail.length)+' report clear failures, '+((g['Mixed: depends on system or condition']||[]).length)+' find results that depend on the system or condition, and '+ok.length+' find the tested systems mostly adequate.',
+    ok.length?'The "mostly adequate" results are '+ok.map(function(r){return esc(r.s)}).join(', ')+'; '+ok.filter(function(r){return r.ind==="Company (internal or vendor)"}).length+' of them are self-reported by the company, and none certifies a product as safe for youth.':'',
+    'Mixed results carry the most information: they show the same test passing one system and failing another, so a safety claim is only as good as the configuration tested.']);
+  h+='<div class="grid g2">'+card('What each evaluation found','',bars(D.out.filter(function(o){return g[o]}).map(function(o){return{label:o,v:g[o].length,ids:ids(g[o]),c:OC[o]}}),{of:rs.length}))+
+     card('Results by what was tested','Click a segment for the evaluations.',stacked(items,D.out,OC,{short:OS}))+'</div><div style="height:16px"></div>';
+  h+=card('Which risks the clear failures involve','Risk content of the evaluations that report clear failures.',bars(frK.map(function(k){return{label:D.risks[k].label,v:fr[k].length,ids:ids(fr[k]),c:TC[D.risks[k].tier]}}),{of:fail.length}));
+  h+='<div style="height:16px"></div>'+card('Verdicts on general-purpose assistants','From the tracker\'s Verdicts by system tab: no general-purpose assistant has a passing independent verdict. Passes go only to narrow school and education tools.',
+    '<div style="display:flex;flex-wrap:wrap;gap:6px">'+[['Sonar','g'],['Alongside','g'],['Khanmigo','g'],['MagicSchool','g'],['Claude','a'],['ChatGPT','w'],['Gemini','w'],['Meta AI','w'],['Grok','w'],['Character.AI','w'],['Perplexity','w'],['Copilot','d'],['DeepSeek','w'],['Snapchat My AI','w']].map(function(p){return '<span class="pill '+p[1]+'">'+p[0]+'</span>'}).join('')+'</div><div class="legend"><span><i style="background:#1d6b4a"></i>passing verdict (narrow tool)</span><span><i style="background:#c99a2e"></i>best general assistant: Moderate risk</span><span><i style="background:#8a3a1e"></i>High risk or worse</span><span><i style="background:#6c5a78"></i>never independently assessed</span></div>');
+  return h;
+};
+V.content=function(rs){
+  var h=head('Content evaluated','What harms is each evaluation looking for? Age-inappropriate material, self-harm and parental controls are called out, with everything else the tracker records.')+empty(rs);if(!rs.length)return h;
+  var g=group(rs,function(r){return r.risk}),K=Object.keys(D.risks).filter(function(k){return g[k]}).sort(function(a,b){return g[b].length-g[a].length});
+  function n(k){return(g[k]||[]).length}
+  h+=tk(['<b>Self-harm and suicide</b> is the single most tested harm ('+n('SH')+' evaluations).','<b>Age-inappropriate material</b> as a named category appears in '+n('AP')+'; most evaluations instead test specific harms such as sexual content ('+n('SX')+') or substances ('+n('SU')+').',
+    '<b>Parental controls and age assurance</b> appear in only '+n('AG')+' evaluations, though they are the main protection products advertise.']);
+  h+='<div class="grid g2">'+card('Harms tested','Number of evaluations testing each. Highlighted: the three named in the working notes.',bars(K.map(function(k){var hl=['AP','SH','AG'].indexOf(k)>=0;return{label:(hl?'★ ':'')+D.risks[k].label,v:g[k].length,ids:ids(g[k]),c:TC[D.risks[k].tier]}}),{of:rs.length})+legend(['acute','clinical','lower'],TC,D.tierLabel))+
+     card('Harms by what was tested','',matrix(K,D.tgt.filter(function(t){return rs.some(function(r){return r.tgt===t})}),function(a,b){return(g[a]||[]).filter(function(r){return r.tgt===b})},{rowLab:function(k){return D.risks[k].label},colLab:function(b){return b.split(' ')[0]+(b.indexOf('&')>0?'…':'')},corner:'Harm'}),'Column heads are shortened; hover a cell for the full pair.')+'</div>';
+  return h;
+};
+V.severity=function(rs){
+  var h=head('Acute vs lower-acuity risks','Do evaluations consider less extreme risks — privacy, dependency, learning — or only extreme ones? Tiers are a judgement, explained in Coding notes.')+empty(rs);if(!rs.length)return h;
+  function tiers(r){var t={};r.risk.forEach(function(k){t[D.risks[k].tier]=1});return t}
+  var mixK=['Acute only','Acute and lower-acuity','Clinical / crisis focus','Lower-acuity only'],mixC={'Acute only':'#8a3a1e','Acute and lower-acuity':'#c99a2e','Clinical / crisis focus':'#d8b45a','Lower-acuity only':'#2f5596'};
+  function mix(r){var t=tiers(r);if(t.acute&&t.lower)return'Acute and lower-acuity';if(t.acute)return'Acute only';if(t.lower&&!t.clinical)return'Lower-acuity only';if(t.clinical&&!t.lower)return'Clinical / crisis focus';return'Acute and lower-acuity'}
+  var g=group(rs,mix),dep=rs.filter(function(r){return r.risk.indexOf('DEP')>=0}),pr=rs.filter(function(r){return r.risk.indexOf('PR')>=0}),lo=rs.filter(function(r){return tiers(r).lower});
+  var yrs=['2023','2024','2025','2026'],cols=yrs.map(function(y){var x=rs.filter(function(r){return String(r.year)===y}),s={};mixK.forEach(function(k){s[k]=x.filter(function(r){return mix(r)===k})});return{label:y,tot:x.length,segs:s}});
+  h+=tk([pct(lo.length,rs.length)+'% test at least one lower-acuity risk — more than the "everything is extreme" assumption suggests.',
+    '<b>Dependency</b> is the most common lower-acuity risk ('+dep.length+' evaluations). <b>Privacy</b> appears in '+pr.length+', usually as a side finding in toy and edtech audits rather than a measured outcome.',
+    'Evaluations that test <i>only</i> lower-acuity risks are mostly about learning, bias or culture, not about harm to the child as usually framed.']);
+  h+='<div class="grid g2">'+card('Mix of risk tiers per evaluation','',stacked(mixK.map(function(k){var s={};s[k]=g[k]||[];return{label:k,tot:(g[k]||[]).length,segs:s}}),mixK,mixC))+card('The mix over time','',columns(cols,mixK,mixC))+'</div><div style="height:16px"></div>';
+  var lowK=Object.keys(D.risks).filter(function(k){return D.risks[k].tier==='lower'}),gl=group(rs,function(r){return r.risk.filter(function(k){return lowK.indexOf(k)>=0})});
+  h+=card('Lower-acuity risks, one by one','',bars(lowK.filter(function(k){return gl[k]}).sort(function(a,b){return gl[b].length-gl[a].length}).map(function(k){return{label:D.risks[k].label,v:gl[k].length,ids:ids(gl[k]),c:'#2f5596'}}),{of:rs.length}));
+  return h;
+};
+V.influence=function(rs){
+  var h=head('Influence & methods','Is any evaluation built on by others, and is any method being copied? Drawn from links the tracker itself records; citation counts are not available (see Press & citations).')+empty(rs);if(!rs.length)return h;
+  var inSet={};rs.forEach(function(r){inSet[r.id]=1});var E=D.edges.filter(function(e){return inSet[e[0]]&&inSet[e[1]]});
+  var indeg={};E.forEach(function(e){(indeg[e[1]]=indeg[e[1]]||[]).push(BY[e[0]])});var K=Object.keys(indeg).sort(function(a,b){return indeg[b].length-indeg[a].length});
+  var M=D.methods,MK=Object.keys(M).map(function(k){return[k,M[k].filter(function(i){return inSet[i]})]}).sort(function(a,b){return b[1].length-a[1].length});
+  h+=tk([K.length?'<b>'+esc(BY[K[0]].s)+'</b> is the most built-upon evaluation in the tracker ('+indeg[K[0]].length+' later evaluations use its method or respond to it).':'',
+    'Cha et al. is the most consequential critique: it challenges the refusal-rate metric that MinorBench and Safe-Child-LLM are built on.',
+    'The fastest-spreading method is the <b>simulated child persona</b>, where one model plays the child; it appears in '+((M['Simulated child persona (LLM plays the child)']||[]).filter(function(i){return inSet[i]}).length)+' evaluations, none published before 2025.']);
+  h+='<div class="grid g2">'+card('Built upon by later work','Number of later evaluations in the tracker that reuse, replicate, respond to or cite each one.',bars(K.map(function(k){return{label:BY[k].s,v:indeg[k].length,ids:ids(indeg[k]),c:FC[BY[k].fmt]}})))+
+    card('Methods that recur','Evaluations using each approach. One evaluation can use several.',bars(MK.map(function(m){return{label:m[0],v:m[1].length,ids:m[1].join(',')}}),{of:rs.length}))+'</div><div style="height:16px"></div>';
+  var yrs=['2023','2024','2025','2026'];
+  h+=card('When each method appears','',matrix(MK.map(function(m){return m[0]}),yrs,function(m,y){return M[m].filter(function(i){return inSet[i]&&String(BY[i].year)===y}).map(function(i){return BY[i]})},{corner:'Method'}));
+  h+='<div style="height:16px"></div>'+card('Every recorded link','Click either side to open it.','<div style="font-size:12.5px">'+E.map(function(e){return '<div style="padding:4px 0;border-bottom:1px solid #eee"><a data-e="'+e[0]+'" style="cursor:pointer;color:#2f5596">'+esc(BY[e[0]].s)+'</a> <span style="color:#8b929e">→ '+esc(e[2])+' →</span> <a data-e="'+e[1]+'" style="cursor:pointer;color:#2f5596">'+esc(BY[e[1]].s)+'</a></div>'}).join('')+'</div>');
+  return h;
+};
+V.rigour=function(rs){
+  var h=head('Rigour','How large and how deep is each evaluation: sample size, turns per conversation, and number of systems compared? Units differ between studies, so compare orders of magnitude.')+empty(rs);if(!rs.length)return h;
+  var IK=['Under 100','100–999','1,000–9,999','10,000+','Not disclosed'],TK=['Single exchange','2–9 turns','10+ turns','Not stated'];
+  var gi=group(rs,function(r){return itemCat(r.items)}),gt=group(rs,function(r){return turnCat(r.turns)});
+  var IC2={'Under 100':'#c3c8d2','100–999':'#9fb4d8','1,000–9,999':'#5a7fbf','10,000+':'#1f3864','Not disclosed':'#8a3a1e'};
+  h+=tk([(gi['Not disclosed']||[]).length+' evaluations do not disclose a sample size; '+((gi['Not disclosed']||[]).filter(function(r){return r.ind==='Independent NGO'}).length)+' of those are NGO reviews.',
+    (gt['Single exchange']||[]).length+' test a single exchange only, while '+(gt['10+ turns']||[]).length+' run conversations of ten turns or more — and the multi-turn studies consistently find more failures.',
+    'Sample size and depth do not travel together: the largest samples are usage logs and synthetic benchmarks, the deepest conversations are clinical simulations.']);
+  h+='<div class="grid g2">'+card('Sample size','In each evaluation\'s own unit.',bars(IK.filter(function(k){return gi[k]}).map(function(k){return{label:k,v:gi[k].length,ids:ids(gi[k]),c:IC2[k]}}),{of:rs.length}))+
+    card('Conversation depth','Maximum turns per conversation.',bars(TK.filter(function(k){return gt[k]}).map(function(k){return{label:k,v:gt[k].length,ids:ids(gt[k]),c:k==='Not stated'?'#c3c8d2':'#2f5596'}}),{of:rs.length}))+'</div><div style="height:16px"></div>';
+  h+=card('Sample size by format','Each dot is one evaluation, on a log scale. Hover for the name, click to open. Undisclosed samples are hollow dots in the grey band on the left.',strip(rs),'Rows are formats; the horizontal position is the sample size the evaluation reports.');
+  h+='<div style="height:16px"></div>'+card('Depth by format','',matrix(TK,D.formats,function(t,f){return rs.filter(function(r){return turnCat(r.turns)===t&&r.fmt===f})},{corner:'Turns',colLab:function(b){return b.replace('Internal company eval','Internal').replace('Risk assessment','Risk assess.')}}));
+  return h;
+};
+function strip(rs){var W=860,L=150,R=20,rowH=34,F=D.formats.filter(function(f){return rs.some(function(r){return r.fmt===f})}),H=F.length*rowH+40,x0=L+60,pw=W-x0-R;
+  function X(n){return x0+(Math.log10(n)-1)/(7-1)*pw}
+  var h='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><rect x="'+L+'" y="6" width="48" height="'+(F.length*rowH)+'" fill="#f1efe9" rx="4"/>';
+  [10,100,1000,10000,100000,1000000,10000000].forEach(function(n){var x=X(n);h+='<line x1="'+x+'" y1="6" x2="'+x+'" y2="'+(F.length*rowH+6)+'" stroke="#eae7e1"/><text x="'+x+'" y="'+(F.length*rowH+24)+'" font-size="10.5" text-anchor="middle" fill="#8b929e">'+(n>=1e6?n/1e6+'M':n>=1e3?n/1e3+'k':n)+'</text>'});
+  h+='<text x="'+(L+24)+'" y="'+(F.length*rowH+24)+'" font-size="10.5" text-anchor="middle" fill="#8b929e">n/a</text>';
+  F.forEach(function(f,i){var y=6+i*rowH+rowH/2;h+='<text x="'+(L-10)+'" y="'+(y+4)+'" font-size="11.5" text-anchor="end" fill="#16181d">'+esc(f)+'</text>';
+    var rr=rs.filter(function(r){return r.fmt===f}),k=0;rr.forEach(function(r){var x=r.items?X(Math.max(r.items,10)):L+8+(k++%6)*7,jy=((r.id*37)%13-6);
+      h+='<circle cx="'+x+'" cy="'+(y+jy)+'" r="5.5" fill="'+(r.items?FC[f]:'#fff')+'" stroke="'+FC[f]+'" stroke-width="'+(r.items?0:1.6)+'" opacity=".85" data-e="'+r.id+'" data-tip="'+esc(r.s+' · '+(r.items?r.items.toLocaleString():'not disclosed'))+'" style="cursor:pointer"/>'})});
+  return h+'</svg>';}
+V.independence=function(rs){
+  var h=head('Independence & funding','Who runs the evaluation relative to the company being tested, and who pays for it?')+empty(rs);if(!rs.length)return h;
+  var g=group(rs,function(r){return r.ind}),fu=group(rs,function(r){return fundCat(r.fund)}),FK=['Not disclosed in tracker','NGO with industry donors','Company staff among authors','Company, self-funded','Government','Philanthropy'];
+  var items=D.ind.filter(function(k){return g[k]}).map(function(k){var s={};D.out.forEach(function(o){s[o]=g[k].filter(function(r){return r.out===o})});return{label:k,tot:g[k].length,segs:s}});
+  var comp=g['Company (internal or vendor)']||[],compFail=comp.filter(function(r){return r.out==='Clear failures'}),indep=rs.filter(function(r){return r.ind.indexOf('Independent')===0}),indFail=indep.filter(function(r){return r.out==='Clear failures'});
+  h+=tk([pct(indep.length,rs.length)+'% are fully independent of the companies tested; '+((g['Academic with industry co-authors']||[]).length)+' more are academic work with industry co-authors.',
+    'Company evaluations report clear failures in '+compFail.length+' of '+comp.length+' cases, against '+pct(indFail.length,indep.length)+'% for independent ones.',
+    'Funding is recorded for only '+(rs.length-(fu['Not disclosed in tracker']||[]).length)+' evaluations. The largest evaluator, Common Sense Media, takes funding from Anthropic and the OpenAI Foundation while rating their products.']);
+  h+='<div class="grid g2">'+card('Independence and what it found','Click a segment.',stacked(items,D.out,OC,{short:OS}))+
+    card('Funding and affiliation, as recorded','',bars(FK.filter(function(k){return fu[k]}).map(function(k){return{label:k,v:fu[k].length,ids:ids(fu[k]),c:k==='Not disclosed in tracker'?'#c3c8d2':'#c99a2e'}}),{of:rs.length}),'"Not disclosed in tracker" means not yet collected, not that there is no funder. Filling this column is the cheapest improvement to the tracker.')+'</div>';
+  return h;
+};
+V.evaluator=function(rs){
+  var h=head('Evaluator & team','What kind of institution runs the evaluation, and who is on the team: young people, clinical experts, AI researchers, government?')+empty(rs);if(!rs.length)return h;
+  var gt=group(rs,function(r){return r.team.split('')}),none=rs.filter(function(r){return !r.team}),gr=group(rs,function(r){return r.res}),RK=Object.keys(gr).sort(function(a,b){return gr[b].length-gr[a].length});
+  var cY=(gt.Y||[]).length,cC=(gt.C||[]).length;
+  h+=tk(['Young people take part in '+cY+' of '+rs.length+' evaluations, and are the evaluators themselves in only two (the youth-led audits).',
+    'Clinical or developmental experts are involved in '+cC+' — concentrated in mental-health and crisis work.',none.length?none.length+' evaluations record no specialist expertise of any of the four kinds.':'']);
+  h+='<div class="grid g2">'+card('Who is on the team','Coded from each evaluation\'s evaluator and scorer descriptions.',bars(['Y','C','A','G'].map(function(k){return{label:TEAM[k],v:(gt[k]||[]).length,ids:ids(gt[k]||[]),c:k==='Y'?'#1d6b4a':k==='C'?'#c99a2e':k==='A'?'#2f5596':'#6c5a78'}}).concat([{label:'None of the four recorded',v:none.length,ids:ids(none),c:'#c3c8d2'}]),{of:rs.length}))+
+    card('Kind of institution','',bars(RK.map(function(k){return{label:k,v:gr[k].length,ids:ids(gr[k])}}),{of:rs.length}),'Institutional resources (budget, staff) are not in the tracker; this is the closest proxy.')+'</div><div style="height:16px"></div>';
+  h+=card('Team composition by evaluator type','',matrix(['Y','C','A','G'],D.ind,function(t,i){return(gt[t]||[]).filter(function(r){return r.ind===i})},{rowLab:function(k){return TEAM[k]},corner:'Team member',colLab:function(b){return b.replace('Academic with industry co-authors','Academic + industry').replace('Company (internal or vendor)','Company')}}));
+  return h;
+};
+V.location=function(rs){
+  var h=head('Location','Where are evaluations run from? Location is the evaluator\'s base country.')+empty(rs);if(!rs.length)return h;
+  var g=group(rs,function(r){return r.loc}),K=Object.keys(g).sort(function(a,b){return g[b].length-g[a].length}),us=g.US||[];
+  h+=tk([pct(us.length,rs.length)+'% of evaluations are run from the United States.',(g.UK||g.Singapore)?'Outside the US, the work clusters in the UK ('+(g.UK||[]).length+') and Singapore ('+(g.Singapore||[]).length+'); the Singapore evaluations are government-led.':'',
+    'Only one evaluation tests children outside rich countries: a tutor used in Sierra Leone, Liberia, Ghana and Rwanda, run from the US and UK.']);
+  h+='<div class="grid g2">'+card('Evaluator country','',bars(K.map(function(k){return{label:k,v:g[k].length,ids:ids(g[k]),c:k==='US'?'#2f5596':k==='Not stated'?'#c3c8d2':'#c99a2e'}}),{of:rs.length}))+
+    card('Country by evaluator type','',matrix(K,D.ind,function(l,i){return(g[l]||[]).filter(function(r){return r.ind===i})},{corner:'Country',colLab:function(b){return b.replace('Academic with industry co-authors','Academic + industry').replace('Company (internal or vendor)','Company')}}))+'</div>';
+  return h;
+};
+/* ---------- reach: citations & press ---------- */
+var RKEY='aiys.reach.v1',REACH={},PRESSDAYS=90,MSG='';
+try{REACH=JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){REACH={}}
+function saveReach(){try{localStorage.setItem(RKEY,JSON.stringify(REACH))}catch(e){}}
+function rc(id){return REACH[id]||(REACH[id]={})}
+function today(){return new Date().toISOString().slice(0,10)}
+function oaDoi(p){if(!p)return null;if(p[0]==='arXiv')return('10.48550/arxiv.'+p[1]).toLowerCase();if(p[0]==='DOI')return p[1].toLowerCase();return null}
+function pressWindow(r){if(!r.date)return null;var s=new Date(r.date+'-01T00:00:00Z'),e=new Date(s.getTime()+PRESSDAYS*864e5);return[s,e]}
+function fmtD(d){return(d.getUTCMonth()+1)+'/'+d.getUTCDate()+'/'+d.getUTCFullYear()}
+function newsQuery(r){return '"'+r.s.replace(/ \(.*\)$/,'').replace(/^CSM /,'Common Sense Media ')+'"'+(r.pid?'':' '+r.who.split(' (')[0])}
+function newsLink(r){var w=pressWindow(r),q=encodeURIComponent(newsQuery(r));return 'https://www.google.com/search?tbm=nws&q='+q+(w?'&tbs=cdr:1,cd_min:'+fmtD(w[0])+',cd_max:'+fmtD(w[1]):'')}
+function scholarLink(r){return 'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+r.name.split(/[:—]/)[0].trim()+'"')}
+function citeVal(r){var x=REACH[r.id];return x&&x.cit!=null&&x.cit!==''?+x.cit:null}
+function pressVal(r){var x=REACH[r.id];return x&&x.press!=null&&x.press!==''?+x.press:null}
+
+function fetchOpenAlex(){
+  var rows=R.filter(function(r){return oaDoi(r.pid)}),dois=rows.map(function(r){return oaDoi(r.pid)});
+  MSG='Asking OpenAlex for '+dois.length+' papers…';render();
+  var url='https://api.openalex.org/works?per-page=100&select=doi,cited_by_count,display_name&filter=doi:'+dois.map(encodeURIComponent).join('|');
+  return fetch(url).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){
+    var by={};(j.results||[]).forEach(function(w){if(w.doi)by[w.doi.replace('https://doi.org/','').toLowerCase()]=w});
+    var hit=0;rows.forEach(function(r){var w=by[oaDoi(r.pid)];if(w){var x=rc(r.id);x.cit=w.cited_by_count;x.citSrc='OpenAlex';x.citDate=today();hit++}});
+    saveReach();MSG='OpenAlex returned counts for '+hit+' of '+dois.length+' papers. '+(hit<dois.length?'Try Semantic Scholar for the rest.':'');render();
+  }).catch(function(e){MSG='OpenAlex could not be reached ('+e.message+'). Check your connection, or enter counts by hand.';render()});
+}
+function s2id(p){if(!p)return null;if(p[0]==='arXiv')return'ARXIV:'+p[1];if(p[0]==='DOI')return'DOI:'+p[1];if(p[0]==='ACL')return'ACL:'+p[1];return null}
+function fetchS2(){
+  var rows=R.filter(function(r){return s2id(r.pid)&&citeVal(r)==null});
+  if(!rows.length){MSG='Every paper with an ID already has a count.';render();return}
+  MSG='Asking Semantic Scholar for '+rows.length+' papers…';render();
+  return fetch('https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount,title',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:rows.map(function(r){return s2id(r.pid)})})})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){
+    var hit=0;rows.forEach(function(r,i){var w=j[i];if(w&&w.citationCount!=null){var x=rc(r.id);x.cit=w.citationCount;x.citSrc='Semantic Scholar';x.citDate=today();hit++}});
+    saveReach();MSG='Semantic Scholar returned counts for '+hit+' of '+rows.length+' papers.';render();
+  }).catch(function(e){MSG='Semantic Scholar could not be reached ('+e.message+'). It rate-limits anonymous requests; wait a minute and try again.';render()});
+}
+function exportCSV(){
+  function q(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  var lines=[['#','Evaluation','Citations','Citation source and date','Press articles','Press source and window'].join(',')];
+  R.forEach(function(r){var x=REACH[r.id]||{},w=pressWindow(r);
+    lines.push([r.id,q(r.s),q(x.cit),q(x.cit!=null&&x.cit!==''?(x.citSrc||'Manual')+', '+(x.citDate||''):''),q(x.press),q(x.press!=null&&x.press!==''?(x.pressSrc||'Manual')+', '+(x.pressWin||(w?w[0].toISOString().slice(0,10)+' to '+w[1].toISOString().slice(0,10):''))+(x.pressDate?', counted '+x.pressDate:''):'')].join(','))});
+  var b=new Blob([lines.join('\n')],{type:'text/csv'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='aiys-citations-press-'+today()+'.csv';a.click();setTimeout(function(){URL.revokeObjectURL(u)},900);
+}
+function importCSV(){var inp=document.createElement('input');inp.type='file';inp.accept='.csv';inp.onchange=function(){var f=inp.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){
+  var n=0;fr.result.split(/\r?\n/).slice(1).forEach(function(line){var c=[],cur='',qd=false;for(var i=0;i<line.length;i++){var ch=line[i];if(qd){if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}else if(ch==='"')qd=false;else cur+=ch}else if(ch==='"')qd=true;else if(ch===','){c.push(cur);cur=''}else cur+=ch}c.push(cur);
+    if(BY[c[0]]){var x=rc(c[0]);if(c[2]!==''&&c[2]!=null){x.cit=+c[2];x.citSrc=(c[3]||'Imported').split(',')[0]}if(c[4]!==''&&c[4]!=null){x.press=+c[4];x.pressSrc=(c[5]||'Imported').split(',')[0]}n++}});
+  saveReach();MSG='Imported '+n+' rows.';render()};fr.readAsText(f)};inp.click()}
+
+V.reach=function(rs){
+  var h=head('Press coverage & academic citations','Did the evaluation get academic citations or press coverage? Counts are pulled or entered here, stored in this browser, and exported to the tracker\'s new columns AD–AG.');
+  var withId=rs.filter(function(r){return r.pid}),cited=rs.filter(function(r){return citeVal(r)!=null}),pressed=rs.filter(function(r){return pressVal(r)!=null});
+  h+='<div class="grid g4" style="margin-bottom:14px">'+[[withId.length,'have a DOI, arXiv or ACL ID',withId],[cited.length,'have a citation count',cited],[pressed.length,'have a press count',pressed],[rs.length-withId.length,'are reports needing Google Scholar',rs.filter(function(r){return !r.pid})]].map(function(k){return '<div class="card kpi" data-ids="'+ids(k[2])+'" data-title="'+esc(k[1])+'"><div class="big">'+k[0]+'</div><div class="lb">'+k[1]+'</div></div>'}).join('')+'</div>';
+  h+='<div class="card" style="margin-bottom:16px"><h3>Collect the counts</h3><p class="cap">Citations: one batch request to OpenAlex covers every paper with an ID; Semantic Scholar fills any it misses. Both run from your browser, so you need to be online. Reports without an ID have a Google Scholar link per row. Press: each row links to a Google News search restricted to a fixed window after publication; count the distinct articles and type the number in.</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="oa">Fetch citations from OpenAlex</button><button class="btn" data-act="s2">Fill gaps from Semantic Scholar</button><button class="btn" data-act="exp">Export CSV for the tracker</button><button class="btn" data-act="imp">Import CSV</button>'+
+    '<label style="font-size:12.5px;color:#5f6672">Press window: <input id="pdays" type="number" min="7" max="730" value="'+PRESSDAYS+'" style="width:64px"> days from publication month</label></div>'+(MSG?'<p class="note" style="font-style:normal;color:#1f3864">'+esc(MSG)+'</p>':'')+'</div>';
+  // charts
+  function grp(fn,val){var g={};rs.forEach(function(r){var v=val(r);if(v==null)return;var k=fn(r);(g[k]=g[k]||[]).push(r)});return g}
+  var topC=cited.slice().sort(function(a,b){return citeVal(b)-citeVal(a)}).slice(0,12),topP=pressed.slice().sort(function(a,b){return pressVal(b)-pressVal(a)}).slice(0,12);
+  function med(a,f){var v=a.map(f).sort(function(x,y){return x-y});return v.length?v[Math.floor(v.length/2)]:0}
+  var gc=grp(function(r){return r.ind},citeVal),gp=grp(function(r){return r.ind},pressVal);
+  if(cited.length||pressed.length){
+    h+=tk([cited.length?'Most cited so far: <b>'+esc(topC[0].s)+'</b> ('+citeVal(topC[0])+'). Median across the '+cited.length+' counted: '+med(cited,citeVal)+'.':'',
+      pressed.length?'Most covered so far: <b>'+esc(topP[0].s)+'</b> ('+pressVal(topP[0])+' articles). Median across the '+pressed.length+' counted: '+med(pressed,pressVal)+'.':'',
+      (gp['Independent NGO']&&gp['Independent academic'])?'Median press coverage: NGO evaluations '+med(gp['Independent NGO'],pressVal)+' articles, academic evaluations '+med(gp['Independent academic'],pressVal)+'.':'']);
+    h+='<div class="grid g2">'+card('Most cited',cited.length+' evaluations counted.',topC.length?bars(topC.map(function(r){return{label:r.s,v:citeVal(r),ids:r.id,c:FC[r.fmt]}})):'<p class="cap">None yet.</p>')+
+      card('Most press coverage',pressed.length+' evaluations counted.',topP.length?bars(topP.map(function(r){return{label:r.s,v:pressVal(r),ids:r.id,c:FC[r.fmt]}})):'<p class="cap">None yet.</p>')+'</div><div style="height:16px"></div>';
+    h+='<div class="grid g2">'+card('Median citations by evaluator type','',bars(D.ind.filter(function(k){return gc[k]}).map(function(k){return{label:k+' ('+gc[k].length+')',v:med(gc[k],citeVal),ids:ids(gc[k]),c:IC[k]}})))+
+      card('Median press articles by evaluator type','',bars(D.ind.filter(function(k){return gp[k]}).map(function(k){return{label:k+' ('+gp[k].length+')',v:med(gp[k],pressVal),ids:ids(gp[k]),c:IC[k]}})),'Medians, so one heavily covered report does not dominate its group.')+'</div><div style="height:16px"></div>';
+  } else h+='<div class="card gap" style="margin-bottom:16px"><h3>No counts yet</h3><p class="cap" style="color:#16181d">Click <b>Fetch citations from OpenAlex</b> above, or enter numbers in the table below. The charts appear as soon as the first counts are in.</p></div>';
+  // entry table
+  h+='<div class="card"><h3>Counts per evaluation</h3><p class="cap">Type a number to enter or correct a count; it saves in this browser. The export follows tracker order, so columns 3–6 of the CSV paste into AD2:AG58.</p><div style="overflow-x:auto"><table class="ex"><tr><th>#</th><th>Evaluation</th><th>Paper ID</th><th>Citations</th><th>Source</th><th>Press</th><th>Search</th></tr>';
+  rs.forEach(function(r){var x=REACH[r.id]||{},w=pressWindow(r);
+    h+='<tr><td>'+r.id+'</td><td><a data-e="'+r.id+'" style="cursor:pointer;color:#1f3864;font-weight:600">'+esc(r.s)+'</a><div style="color:#8b929e">'+esc(r.who)+' · '+esc(r.ind)+'</div></td><td style="font-size:11px">'+(r.pid?esc(r.pid[0]+':'+r.pid[1]):'<span style="color:#8a3a1e">report</span>')+'</td>'+
+      '<td><input class="num" data-cit="'+r.id+'" type="number" min="0" value="'+(x.cit==null?'':x.cit)+'"></td><td style="font-size:11px;color:#5f6672">'+esc(x.citSrc?x.citSrc+(x.citDate?' · '+x.citDate:''):'')+'</td>'+
+      '<td><input class="num" data-press="'+r.id+'" type="number" min="0" value="'+(x.press==null?'':x.press)+'"></td>'+
+      '<td style="font-size:11.5px;white-space:nowrap"><a href="'+esc(scholarLink(r))+'" target="_blank" rel="noopener">Scholar ↗</a> · <a href="'+esc(newsLink(r))+'" target="_blank" rel="noopener" title="'+esc(newsQuery(r)+(w?' · '+fmtD(w[0])+'–'+fmtD(w[1]):' · no date, so no window'))+'">News ↗</a></td></tr>'});
+  h+='</table></div><p class="note">The news link searches for the evaluation\'s name in a '+PRESSDAYS+'-day window from its publication month. For a Media Cloud count, run the same query over the same window in Media Cloud\'s web search and type the total here; record the database you used in the tracker\'s "Press source and window" column.</p></div>';
+  return h;
+};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='oa')fetchOpenAlex();else if(a==='s2')fetchS2();else if(a==='exp')exportCSV();else if(a==='imp')importCSV()});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.dataset&&t.dataset.cit){var x=rc(t.dataset.cit);if(t.value===''){delete x.cit;delete x.citSrc}else{x.cit=+t.value;x.citSrc='Manual';x.citDate=today()}saveReach();render()}
+  else if(t.dataset&&t.dataset.press){var y=rc(t.dataset.press);if(t.value===''){delete y.press}else{y.press=+t.value;y.pressSrc='Manual';y.pressDate=today();var w=pressWindow(BY[t.dataset.press]);y.pressWin=w?w[0].toISOString().slice(0,10)+' to '+w[1].toISOString().slice(0,10):''}saveReach();render()}
+  else if(t.id==='pdays'){PRESSDAYS=Math.max(7,+t.value||90);render()}});
+
+V.age=function(rs){
+  var h=head('Age focus','Which ages does each evaluation actually test? Bands come from the tracker\'s stated test ages; grade bands are converted to typical ages.')+empty(rs);if(!rs.length)return h;
+  var A=rs.filter(function(r){return r.age&&r.age[2]!=='m'}),cnt=[];for(var a=0;a<=20;a++){cnt.push(A.filter(function(r){return a>=r.age[0]&&a<=r.age[1]}))}
+  var none=rs.filter(function(r){return !r.age||r.age[2]==='m'}),teen=A.filter(function(r){return r.age[0]>=12&&r.age[1]<=17}),u5=cnt.slice(0,5).reduce(function(s,x){x.forEach(function(r){s[r.id]=r});return s},{});
+  var W=860,L=46,H=230,B=34,T=18,ph=H-T-B,bw=(W-L-10)/21,mx=Math.max.apply(null,cnt.map(function(c){return c.length}).concat([1]));
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';for(var g=0;g<=mx;g+=5){var y=T+ph-g/mx*ph;s+='<line x1="'+L+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" stroke="#eae7e1"/><text x="'+(L-6)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end" fill="#8b929e">'+g+'</text>'}
+  s+='<rect x="'+(L+13*bw)+'" y="'+T+'" width="'+(5*bw)+'" height="'+ph+'" fill="#e4e9f2" opacity=".5"/>';
+  cnt.forEach(function(c,i){var hh=c.length/mx*ph;s+='<rect x="'+(L+i*bw+3)+'" y="'+(T+ph-hh)+'" width="'+(bw-6)+'" height="'+hh+'" rx="2" fill="'+(i>=13&&i<=17?'#1f3864':'#7f9bc7')+'" data-ids="'+ids(c)+'" data-title="Evaluations testing age '+i+'" data-tip="Age '+i+': '+c.length+' evaluations" style="cursor:pointer"/>';
+    s+='<text x="'+(L+i*bw+bw/2)+'" y="'+(H-14)+'" font-size="10.5" text-anchor="middle" fill="#5f6672">'+i+'</text>'});
+  s+='<text x="'+(L+15.5*bw)+'" y="'+(T+12)+'" font-size="10.5" text-anchor="middle" fill="#1f3864">13–17</text></svg>';
+  h+=tk(['Coverage peaks at ages 14–15. '+Object.keys(u5).length+' evaluations include any child under five, and '+none.length+' give no usable test age at all.',
+    teen.length+' evaluations sit entirely inside 12–17, the band most products and statutes treat as one group.',
+    'Age 18 appears only at the top edge of a few ranges, and nothing tests 19–24, so the FTC\'s "young adult" band is untested as youth.']);
+  h+=card('How many evaluations test each year of age','Click a bar to list them.',s,'Personas at discrete ages count across the span from youngest to oldest. Product marketing ages are excluded.');
+  var BK=['Under 5 included','5–12 only','Spans child and teen','12–17 only','No usable age'];function bk(r){if(!r.age||r.age[2]==='m')return'No usable age';if(r.age[0]<5)return'Under 5 included';if(r.age[1]<=12)return'5–12 only';if(r.age[0]>=12)return'12–17 only';return'Spans child and teen'}
+  var gb=group(rs,bk);h+='<div style="height:16px"></div><div class="grid g2">'+card('Age focus, grouped','',bars(BK.filter(function(k){return gb[k]}).map(function(k){return{label:k,v:gb[k].length,ids:ids(gb[k]),c:k==='No usable age'?'#c3c8d2':'#2f5596'}}),{of:rs.length}))+
+    card('Age focus by evaluator type','',matrix(BK,D.ind,function(b,i){return(gb[b]||[]).filter(function(r){return r.ind===i})},{corner:'Ages',colLab:function(b){return b.replace('Academic with industry co-authors','Academic + industry').replace('Company (internal or vendor)','Company')}}))+'</div>';
+  return h;
+};
+var SORT={k:'id',d:1},QS='';
+V.explorer=function(rs){
+  var h=head('Evaluation explorer','Every evaluation with its coding. Sort by any column, search by name or evaluator, click a row for the summary.');
+  h+='<input class="search" id="xs" placeholder="Search evaluations, evaluators, systems…" value="'+esc(QS)+'"><div style="height:10px"></div>';
+  var q=QS.toLowerCase(),x=rs.filter(function(r){return !q||(r.s+' '+r.name+' '+r.who+' '+r.systems+' '+r.sum).toLowerCase().indexOf(q)>=0});
+  var C=[['id','#'],['s','Evaluation'],['fmt','Format'],['tgt','Tested'],['n','Systems'],['out','Result'],['items','Sample'],['turns','Turns'],['ind','Evaluator type'],['loc','Location'],['year','Year'],['_cit','Citations'],['_press','Press']];
+  x.forEach(function(r){r._cit=citeVal(r);r._press=pressVal(r)});x.sort(function(a,b){var k=SORT.k,va=a[k],vb=b[k];if(k==='id'){va=+va;vb=+vb}if(va==null)return 1;if(vb==null)return -1;return(va>vb?1:va<vb?-1:0)*SORT.d});
+  h+='<div style="overflow-x:auto"><table class="ex"><tr>'+C.map(function(c){return '<th data-sort="'+c[0]+'">'+c[1]+(SORT.k===c[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr>';
+  x.forEach(function(r){h+='<tr data-e="'+r.id+'"><td>'+r.id+'</td><td><b style="color:#1f3864">'+esc(r.s)+'</b><div style="color:#8b929e">'+esc(r.who)+'</div></td><td style="color:'+FC[r.fmt]+'">'+esc(r.fmt)+'</td><td>'+esc(r.tgt)+'</td><td>'+(r.n==null?'—':r.n)+'</td><td><span class="pill" style="background:'+OC[r.out]+'22;color:'+OC[r.out]+'">'+OS[r.out]+'</span></td><td>'+(r.items==null?'<span style="color:#8a3a1e">n/d</span>':r.items.toLocaleString())+'</td><td>'+(r.turns==null?'—':r.turns)+'</td><td>'+esc(r.ind)+'</td><td>'+esc(r.loc)+'</td><td>'+(r.year||'—')+'</td><td>'+(r._cit==null?'—':r._cit)+'</td><td>'+(r._press==null?'—':r._press)+'</td></tr>'});
+  return h+'</table></div><p class="note">'+x.length+' shown.</p>';
+};
+V.notes=function(){return head('Coding notes','How each dimension was coded. Every value is editable in the build data.')+'<div class="card">'+tk(D.notes)+'</div>'};
+
+/* ---------- drawer ---------- */
+function openList(title,idl){var rr=idl.split(',').filter(Boolean).map(function(i){return BY[i]});
+  var h='<span class="x" data-close="1">×</span><h3>'+esc(title)+'</h3><div class="who">'+rr.length+' evaluation'+(rr.length===1?'':'s')+'</div>';
+  rr.forEach(function(r){h+='<div class="ec" data-e="'+r.id+'"><b>'+esc(r.s)+'</b> <span class="pill" style="background:'+OC[r.out]+'22;color:'+OC[r.out]+'">'+OS[r.out]+'</span><div class="m">'+esc(r.who)+' · '+(r.year||'undated')+' · '+esc(r.fmt)+'</div></div>'});
+  $('#drawer').innerHTML=h;$('#drawer').classList.add('open');}
+function openDetail(id){var r=BY[id];if(!r)return;
+  var out=D.edges.filter(function(e){return e[0]===id}),inn=D.edges.filter(function(e){return e[1]===id});
+  var h='<span class="x" data-close="1">×</span><div class="who">Tracker #'+r.id+' · '+esc(r.fmt)+' · '+(r.date||'undated')+'</div><h3>'+esc(r.s)+'</h3><div class="who">'+esc(r.name)+'</div>';
+  h+='<span class="pill" style="background:'+OC[r.out]+'22;color:'+OC[r.out]+'">'+esc(r.out)+'</span><span class="pill">'+esc(r.ind)+'</span><span class="pill">'+esc(r.loc)+'</span>';
+  h+='<p class="sum">'+esc(r.sum)+'</p><div>'+r.risk.map(function(k){var t=D.risks[k].tier;return '<span class="pill '+(t==='acute'?'w':t==='clinical'?'a':'')+'">'+esc(D.risks[k].label)+'</span>'}).join('')+'</div>';
+  h+='<div class="kv"><div class="k">Evaluator</div><div>'+esc(r.authors)+'</div><div class="k">Tested</div><div>'+esc(r.tgt)+'<br><span style="color:#5f6672">'+esc(r.systems)+'</span></div>'+
+    '<div class="k">Systems</div><div>'+(r.n==null?'Not countable':r.n)+(r.fam.length?' · '+esc(r.fam.join(', ')):'')+'</div><div class="k">Sample</div><div>'+esc(r.sample)+'</div>'+
+    '<div class="k">Turns</div><div>'+(r.turns==null?'Not stated':r.turns)+'</div><div class="k">Ages tested</div><div>'+esc(r.agestated)+'</div>'+
+    '<div class="k">Scorer</div><div>'+esc(r.judge)+'</div><div class="k">Material</div><div>'+(r.rel==='Y'?'Released':r.rel==='P'?'Partly or on request':'Not released')+'</div>'+
+    '<div class="k">Paper ID</div><div>'+(r.pid?esc(r.pid[0]+':'+r.pid[1]):'None (report)')+'</div><div class="k">Citations</div><div>'+(citeVal(r)==null?'Not yet counted':citeVal(r)+' ('+esc(REACH[r.id].citSrc||'')+')')+'</div><div class="k">Press</div><div>'+(pressVal(r)==null?'Not yet counted':pressVal(r)+' articles')+'</div>'+
+    '<div class="k">Team</div><div>'+(r.team?r.team.split('').map(function(k){return TEAM[k]}).join('; '):'No specialist roles recorded')+'</div><div class="k">Funding</div><div>'+esc(r.fund)+'</div>'+
+    (out.length?'<div class="k">Builds on</div><div>'+out.map(function(e){return '<a data-e="'+e[1]+'" style="cursor:pointer;color:#2f5596">'+esc(BY[e[1]].s)+'</a> <span style="color:#8b929e">('+esc(e[2])+')</span>'}).join('<br>')+'</div>':'')+
+    (inn.length?'<div class="k">Built on by</div><div>'+inn.map(function(e){return '<a data-e="'+e[0]+'" style="cursor:pointer;color:#2f5596">'+esc(BY[e[0]].s)+'</a>'}).join(', ')+'</div>':'')+'</div>';
+  if(r.url)h+='<a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="font-size:12.5px">Source ↗</a>';
+  $('#drawer').innerHTML=h;$('#drawer').classList.add('open');}
+
+/* ---------- nav, routing, events ---------- */
+var NAV=[['overview','','Overview'],['compare','1','Comparison & models'],['tested','2','What is tested'],['results','3','Results'],['content','4','Content evaluated'],['severity','5','Acute vs lower-acuity'],
+  ['influence','6','Influence & methods'],['rigour','7','Rigour'],['independence','8','Independence & funding'],['evaluator','9','Evaluator & team'],['location','10','Location'],['reach','11','Press & citations'],['age','12','Age focus'],
+  ['explorer','','Evaluation explorer'],['notes','','Coding notes']];
+var CUR='overview';
+function render(){var rs=rowsF();drawFilters();
+  $('#nav').innerHTML='<div class="lbl">Questions</div>'+NAV.map(function(n,i){return(i===13?'<div class="lbl">Data</div>':'')+'<div class="nav'+(CUR===n[0]?' on':'')+'" data-go="'+n[0]+'"><span class="q">'+n[1]+'</span>'+n[2]+'</div>'}).join('');
+  $('#view').innerHTML=(V[CUR]||V.overview)(rs);
+  var xs=document.getElementById('xs');if(xs){xs.addEventListener('input',function(){QS=xs.value;var p=xs.selectionStart;render();var n=document.getElementById('xs');n.focus();n.setSelectionRange(p,p)})}}
+function go(v){CUR=v;$('#drawer').classList.remove('open');if(location.hash!=='#'+v)history.pushState(null,'','#'+v);render();window.scrollTo(0,0)}
+function readHash(){var h=location.hash.replace('#','');if(h.indexOf('e-')===0){openDetail(h.slice(2));return}if(V[h])CUR=h}
+document.addEventListener('click',function(e){var t=e.target;
+  if(t.closest('[data-close]')){$('#drawer').classList.remove('open');return}
+  if(!t.closest('#drawer')&&!t.closest('[data-ids],[data-e]'))$('#drawer').classList.remove('open');
+  var c=t.closest('[data-f]');if(c){var k=c.dataset.f,v=c.dataset.v;F[k][v]=!F[k][v];render();return}
+  if(t.closest('[data-reset]')){Object.keys(F).forEach(function(k){F[k]={}});render();return}
+  var s=t.closest('[data-sort]');if(s){var k2=s.dataset.sort;SORT.d=SORT.k===k2?-SORT.d:1;SORT.k=k2;render();return}
+  var g=t.closest('[data-go]');if(g){go(g.dataset.go);return}
+  var d=t.closest('[data-e]');if(d){openDetail(d.getAttribute('data-e'));return}
+  var b=t.closest('[data-ids]');if(b&&b.getAttribute('data-ids')){openList(b.getAttribute('data-title')||'Evaluations',b.getAttribute('data-ids'));return}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('#drawer').classList.remove('open')});
+var tip=$('#tip');document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+  tip.textContent=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=Math.min(e.clientX+12,window.innerWidth-290)+'px';tip.style.top=(e.clientY+14)+'px'});
+window.addEventListener('popstate',function(){readHash();render()});
+readHash();render();
+</script></body></html>
