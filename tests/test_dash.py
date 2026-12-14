@@ -24,11 +24,11 @@ with sync_playwright() as pw:
     pg.click('#view .bar[data-ids]'); pg.wait_for_timeout(250)
     opened = pg.evaluate("()=>document.getElementById('drawer').classList.contains('open')"); n = pg.evaluate("()=>document.querySelectorAll('#drawer .ec').length")
     pg.click('#drawer .ec'); pg.wait_for_timeout(200)
-    det = 'Tracker #' in pg.inner_text('#drawer')
+    det = 'AIYS-' in pg.inner_text('#drawer')
     print('drawer list opens:', opened, n, 'items | detail opens:', det); ok = ok and opened and n > 0 and det
     # filter
     pg.click('.chip[data-f="loc"][data-v="Outside the US"]'); pg.wait_for_timeout(150)
-    st = pg.inner_text('#status'); print('filter status:', st.split('\n')[0]); ok = ok and 'of 57' in st and 'Showing 57' not in st
+    st = pg.inner_text('#status'); print('filter status:', st.split('\n')[0]); total = pg.evaluate('()=>R.length'); ok = ok and ('of %d' % total) in st and ('Showing %d' % total) not in st
     for v in views:
         pg.evaluate("v=>go(v)", v); pg.wait_for_timeout(80)
     pg.click('[data-reset]'); pg.wait_for_timeout(100)
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     pg.click('#xs'); pg.keyboard.type('companion', delay=20); pg.wait_for_timeout(200)
     val = pg.eval_on_selector('#xs', 'e=>e.value'); rows = pg.evaluate("()=>document.querySelectorAll('table.ex tr[data-e]').length")
     focus = pg.evaluate("()=>document.activeElement.id")
-    print('search typed:', repr(val), 'rows:', rows, 'focus:', focus); ok = ok and val == 'companion' and 0 < rows < 57 and focus == 'xs'
+    print('search typed:', repr(val), 'rows:', rows, 'focus:', focus); ok = ok and val == 'companion' and 0 < rows < pg.evaluate('()=>R.length') and focus == 'xs'
     pg.click('th[data-sort="items"]'); pg.wait_for_timeout(100)
     print('console errors:', errs or 'none'); ok = ok and not errs
     b.close()

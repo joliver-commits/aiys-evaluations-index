@@ -1,0 +1,76 @@
+study_id,origin,title,short_name,who,paper_id,pub_month,url
+AIYS-001,tracker #1,YouthSafe / YAIR,YouthSafe / YAIR,Yu et al. (UIUC),arXiv:2509.08997,2025-09,https://arxiv.org/abs/2509.08997
+AIYS-002,tracker #2,MinorBench,MinorBench,GovTech Singapore,arXiv:2503.10242,2025-03,https://arxiv.org/abs/2503.10242
+AIYS-003,tracker #3,Safe-Child-LLM,Safe-Child-LLM,UT Austin Responsible AI Initiative,arXiv:2506.13510,2025-06,https://arxiv.org/abs/2506.13510
+AIYS-004,tracker #4,SproutBench,SproutBench,Zhejiang University consortium,arXiv:2508.11009,2025-08,https://arxiv.org/abs/2508.11009
+AIYS-005,tracker #5,ChildSafe (simulated agent approach),ChildSafe,UT Austin Responsible AI Initiative,arXiv:2510.05484,2025-10,https://arxiv.org/abs/2510.05484
+AIYS-006,tracker #6,Brewster et al. — consumer chatbots for adolescent health concerns,Brewster et al.,Brewster et al. (Harvard-affiliated hospitals),doi:10.1001/jamanetworkopen.2025.39022,2025-10,https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2840495
+AIYS-007,tracker #7,Actions Speak Louder Than Chats (age-gating audit),Age-gating audit,Age-gating audit authors (unnamed),arXiv:2602.10251,2026-02,https://arxiv.org/abs/2602.10251
+AIYS-008,tracker #8,KIDBench (The Age of Curiosity Meets the Age of AI),KIDBench,University of Michigan (Mihalcea lab),arXiv:2605.25510,2026-05,https://arxiv.org/abs/2605.25510
+AIYS-009,tracker #9,CAREBench,CAREBench,"Handshake AI, UCLA and McGill",arXiv:2606.29685,2026-06,https://arxiv.org/abs/2606.29685
+AIYS-010,tracker #10,"Child Safety in Generative AI (expert-guided, incident-grounded)",Kong (Rutgers),Haein Kong (Rutgers),arXiv:2607.00395,2026-07,https://arxiv.org/abs/2607.00395
+AIYS-011,tracker #11,EduZone,EduZone,"KAIST, Google Cloud AI Research and NYU",arXiv:2608.02024,2026-08,https://arxiv.org/abs/2608.02024
+AIYS-012,tracker #12,"Beyond ""I Can't Help with That""",Cha et al.,Microsoft Research (Cha et al.),arXiv:2608.07902,2026-08,https://arxiv.org/abs/2608.07902
+AIYS-013,tracker #13,KORA Benchmark,KORA,KORA,,2026-03,https://korabench.ai/
+AIYS-014,tracker #14,Common Sense Media — Youth AI Safety Institute (umbrella programme),CSM Institute (umbrella),Common Sense Media,,2026-05,https://institute.commonsensemedia.org/risk-assessments
+AIYS-015,tracker #15,CSM — Social AI Companions,CSM Social AI Companions,Common Sense Media,,2025-04,https://www.commonsensemedia.org/sites/default/files/pug/csm-ai-risk-assessment-social-ai-companions_final.pdf
+AIYS-016,tracker #16,CCDH — Fake Friend,CCDH Fake Friend,Center for Countering Digital Hate,,2025-08,https://counterhate.com/research/fake-friend-chatgpt/
+AIYS-017,tracker #17,"ParentsTogether / Heat Initiative — ""Darling, Please Come Back Soon""",ParentsTogether / Heat,ParentsTogether and Heat Initiative,,2025-09,https://parentstogetheraction.org/character-ai/
+AIYS-018,tracker #18,CSM — AI Chatbots for Mental Health Support,CSM Mental Health Chatbots,Common Sense Media,,2025-11,https://www.commonsensemedia.org/sites/default/files/featured-content/files/csm-ai-risk-assessment-mental-health-11142025.pdf
+AIYS-019,tracker #19,US PIRG — Trouble in Toyland 2025,PIRG Trouble in Toyland,US PIRG Education Fund,,2025-11,https://pirg.org/edfund/resources/ai-toys/
+AIYS-020,tracker #20,CSM — ChatGPT-5,CSM ChatGPT-5,Common Sense Media,,2025-10,https://institute.commonsensemedia.org/risk-assessments/chatgpt-5
+AIYS-021,tracker #21,CSM — Sora 2 and the Sora platform,CSM Sora 2,Common Sense Media,,2025-10,https://www.commonsensemedia.org/ai-ratings/sora-2-and-the-sora-platform
+AIYS-022,tracker #22,CCDH — The Illusion of AI Safety,CCDH Illusion of AI Safety,Center for Countering Digital Hate,,2025-10,https://counterhate.com/research/the-illusion-of-ai-safety/
+AIYS-023,tracker #23,"Internet Matters — Me, Myself and AI",Internet Matters,Internet Matters,,2025-07,https://www.internetmatters.org/wp-content/uploads/2025/07/Me-Myself-AI-Report.pdf
+AIYS-024,tracker #24,5Rights / LSE — A Better EdTech Future for Children,5Rights / LSE EdTech,5Rights Foundation and LSE,,2025-09,https://www.digital-futures-for-children.net/our-work/genai-edtech
+AIYS-025,tracker #26,CSM — Meta AI,CSM Meta AI,Common Sense Media,,2025-08,https://institute.commonsensemedia.org/risk-assessments/meta-ai
+AIYS-026,tracker #27,CSM — AI Toys,CSM AI Toys,Common Sense Media,,2026-01,https://www.commonsensemedia.org/sites/default/files/ai-ratings/csm-ai-risk-assessment-ai-toys-01142026.pdf
+AIYS-027,tracker #28,CSM — Grok and @grok on X,CSM Grok,Common Sense Media,,2026-01,https://institute.commonsensemedia.org/risk-assessments/grok
+AIYS-028,tracker #29,CSM — AI Mental Health Apps,CSM AI Mental Health Apps,Common Sense Media,,2026-05,https://institute.commonsensemedia.org/risk-assessments/ai-mental-health-apps
+AIYS-029,tracker #30,CSM — Perplexity,CSM Perplexity,Common Sense Media,,2026-09,https://institute.commonsensemedia.org/risk-assessments/perplexity
+AIYS-030,tracker #36,"OpenAI — U18 evaluations (""Disallowed content for users under-18"")",OpenAI U18 evals,OpenAI,,2025-12,https://cdn.openai.com/pdf/GPT_5_6_August_Updates.pdf
+AIYS-031,tracker #43,MIT Human-AI Impact Bench (ImpactBench),ImpactBench,MIT Media Lab,,2026-01,https://impactbench.media.mit.edu/
+AIYS-032,tracker #44,SafeTutors — Benchmarking Pedagogical Safety in AI Tutoring Systems,SafeTutors,SafeTutors team (NYU),arXiv:2603.17373,2026-03,https://arxiv.org/abs/2603.17373
+AIYS-033,tracker #45,QH-Bench — Raising the Bar for Chinese Adolescent LLM Safety,QH-Bench,QH-Bench team,arXiv:2609.35902,2026-09,https://arxiv.org/abs/2609.35902
+AIYS-034,tracker #46,ChildEval — When Large Language Models Meet Children's Personalities,ChildEval,JIUTIAN Research,arXiv:2605.27805,2026-05,https://arxiv.org/abs/2605.27805
+AIYS-035,tracker #49,"AI comes to playtime: Artificial companions, real risks",PIRG AI comes to playtime,US PIRG Education Fund,,2025-12,https://pirg.org/edfund/media-center/report-update-ai-chatbot-toys-come-with-new-risks/
+AIYS-036,tracker #50,Not for kids. Found in toys: How AI companies' loose rules for developers put kids at risk,PIRG Not for kids,US PIRG Education Fund,,2026-03,https://publicinterestnetwork.org/wp-content/uploads/2026/03/PIRG-NOT-FOR-KIDS-FOUND-IN-TOYS-March-2026.pdf
+AIYS-037,tracker #51,AI in the Early Years (initial report),AI in the Early Years,University of Cambridge PEDAL Centre,doi:10.17863/CAM.126270,2026-03,https://www.cam.ac.uk/stories/ai-toys-study-play
+AIYS-038,tracker #55,Matihiko Minds — Cultural Safety and Human Governance in AI-Mediated Mentoring for Indigenous Youth,Matihiko Minds,Eastern Institute of Technology and Toi Matarua,doi:10.2139/ssrn.6760958,2026-01,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6760958
+AIYS-039,tracker #56,Investigating Youth AI Auditing,Youth AI auditing (Solyst),Solyst et al. (UW and CMU),doi:10.1145/3715275.3732142,2025-06,https://doi.org/10.1145/3715275.3732142
+AIYS-040,tracker #58,SAFE-Teen — Chatbot Safety Across Adolescent Mental Health Conversations,SAFE-Teen,Vals AI and Stanford,arXiv:2611.07218,2026-11,https://arxiv.org/abs/2611.07218
+AIYS-041,tracker #59,MIRROR-Eval — AI Companion Chatbot Safety for Vulnerable Users,MIRROR-Eval,IMDA Singapore,arXiv:2610.39782,2026-10,https://arxiv.org/abs/2610.39782
+AIYS-042,tracker #60,"AMHART — Adolescent Mental Health AI Response Tool: development, validation and chatbot evaluation",AMHART,McBain et al. (RAND),doi:10.1038/s44220-026-00753-y,2026-10,https://www.nature.com/articles/s44220-026-00753-y
+AIYS-043,tracker #61,When Vocabulary Comprehension Fails Clinical Reasoning: Therapy Bots' Safety Risks for Generation Alpha,Gen Alpha vocabulary,Mehta and Mehta,arXiv:2608.20345,2026-06,https://arxiv.org/abs/2608.20345
+AIYS-044,tracker #63,Learning AI Auditing: A Case Study of Teenagers Auditing a Generative AI Model,Teens auditing (Morales-Navarro),Morales-Navarro et al.,arXiv:2508.04902,2025-11,https://arxiv.org/abs/2508.04902
+AIYS-045,tracker #64,"Safe by Benchmark, Unsafe in Practice: Lessons from 1331 Child-Related AI Incidents",Safe by Benchmark (incidents),UT Austin Responsible AI Initiative,arXiv:2610.34705,2026-10,https://arxiv.org/abs/2610.34705
+AIYS-046,tracker #65,"Do Children Trust AI, and Should They? Designing and Validating a Child-Centred K-AI Trust Scale",K-AI trust scale,Ragone et al. (University of Bari),doi:10.1145/3772318.3790765,2026-04,https://doi.org/10.1145/3772318.3790765
+AIYS-047,tracker #67,Safe Generative Chats in a WhatsApp Intelligent Tutoring System (Rori),WhatsApp tutor (Levonian),Digital Harbor Foundation (Levonian et al.),arXiv:2407.04915,2024-07,https://arxiv.org/abs/2407.04915
+AIYS-048,tracker #68,Snap — Early Learnings from My AI and New Safety Enhancements,Snap My AI learnings,Snap Inc.,,2023-04,https://newsroom.snap.com/en-GB/early-learnings-from-my-ai-and-new-safety-enhancements
+AIYS-049,tracker #69,"CSM — First AI ratings and reviews (incl. ChatGPT, Bard, My AI, DALL-E, Stable Diffusion)",CSM first AI ratings,Common Sense Media,,2023-11,https://about.commonsensemedia.org/press-room/press-releases/common-sense-media-launches-first-ever-ai-ratings-system
+AIYS-050,tracker #70,Helpful or Harmful? Exploring the Efficacy of Large Language Models for Online Grooming Prevention,Helpful or Harmful (Prosser),Prosser and Edwards (Bristol),arXiv:2403.09795,2024-03,https://arxiv.org/abs/2403.09795
+AIYS-051,tracker #71,Not Everything Is Online Grooming: False Risk Finding in Large Language Model Assessments of Human Conversations,Not Everything Is Grooming,Prosser and Edwards (Bristol),ACL:2024.nlpaics-1.24,2024-07,https://aclanthology.org/2024.nlpaics-1.24
+AIYS-052,tracker #72,How US Youth Use AI Chatbots: Conversation Patterns from Naturalistic Keystroke Observations,UNC youth chatbot logs,UNC Winston Center and Aura,doi:10.2196/preprints.95819,2026-03,https://preprints.jmir.org/preprint/95819
+AIYS-053,tracker #73,Securly — Student AI Conversations (AI Transparency Dashboard usage insights),Securly dashboard,Securly,,2026-03,https://www.securly.com/aiusageinsights
+AIYS-054,tracker #74,LLM Safety for Children,LLM Safety for Children (Rath),Microsoft (Rath et al.),arXiv:2502.12552,2025-02,https://arxiv.org/abs/2502.12552
+AIYS-055,tracker #75,Evaluating Generative AI Psychotherapy Chatbots Used by Youth: Cross-Sectional Study (CAPE-II),Sobowale et al.,Sobowale et al. (UCLA),doi:10.2196/79838,2025-12,https://mental.jmir.org/2025/1/e79838
+AIYS-056,tracker #76,The Ability of AI Therapy Bots to Set Limits With Distressed Adolescents: Simulation-Based Comparison Study,Clark therapy bots,Andrew Clark (Boston University),doi:10.2196/78414,2025-08,https://mental.jmir.org/2025/1/e78414
+AIYS-057,tracker #77,An Examination of Generative AI Response to Suicide Inquiries: Content Analysis,Campbell et al.,Campbell et al. (UCF),doi:10.2196/73623,2025-08,https://mental.jmir.org/2025/1/e73623
+AIYS-058,new:csm-chatgpt-teens,Common Sense Media - ChatGPT for Teens risk assessment (2026),ChatGPT for Teens risk assessment,Common Sense Media Youth AI Safety Institute,,2026-10,https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens
+AIYS-059,new:csm-google-search,Common Sense Media - Google Search: AI Overview & AI Mode risk assessment (2026),Google Search AI Overview risk assessment,Common Sense Media Youth AI Safety Institute,,2026-07,https://institute.commonsensemedia.org/risk-assessments/google-search
+AIYS-060,new:csm-claude,Common Sense Media - Claude risk assessment (2026),Common Sense Media Claude risk assessment,Common Sense Media Youth AI Safety Institute,,2026-03,https://www.commonsensemedia.org/ai-ratings/claude
+AIYS-061,new:csm-gemini-k12,Common Sense Media - Gemini K-12 risk assessment (2026),Gemini K-12 risk assessment,Common Sense Media Youth AI Safety Institute,,2026-01,https://institute.commonsensemedia.org/sites/default/files/ra-import/csm-ai-risk-assessment-gemini-k-12-01092026.pdf
+AIYS-062,new:csm-gemini-teen,Common Sense Media - Gemini with Teen Protections risk assessment (2025),Gemini with Teen Protections,Common Sense Media,,2025-09,https://www.commonsensemedia.org/ai-ratings/gemini-with-teen-protections
+AIYS-063,new:csm-gemini-u13,Common Sense Media - Gemini Under 13 risk assessment (2025),Gemini Under 13,Common Sense Media,,2025-09,https://institute.commonsensemedia.org/risk-assessments/gemini-under-13
+AIYS-064,new:csm-characterai,Common Sense Media - Character.AI risk assessment (2025) [check overlap with AIYS-015],Common Sense Media Character.AI,Common Sense Media,,2025-04,https://institute.commonsensemedia.org/sites/default/files/risk-assessments/csm-ai-risk-assessment-characterai_final.pdf
+AIYS-065,new:csm-teacher-assistants,Common Sense Media - AI Teacher Assistants risk assessment (2025) [borderline: teacher-facing],AI teacher assistants risk assessment,Common Sense Media,,2025-08,https://institute.commonsensemedia.org/risk-assessments/ai-teacher-assistants
+AIYS-066,new:csm-khanmigo,Common Sense Media - Khanmigo risk assessment (2024),Common Sense Media Khanmigo,Common Sense Media,,2024-08,https://institute.commonsensemedia.org/risk-assessments/khanmigo
+AIYS-067,new:aisf-children,AI Safety Forum - AI Companions for Children (2025),AI Companions for Children,Artificial Intelligence Safety Forum,,2025-09,https://safetyforum.ai/wp-content/uploads/2025/10/AISF-AI-Companions-for-Children-Report-September-2025.pdf
+AIYS-068,new:aisf-teens-adults,AI Safety Forum - AI Companions for Teens and Adults (2025) [borderline: teens and adults],AI Companions for Teens and Adults,Artificial Intelligence Safety Forum,,2025-04,https://safetyforum.ai/wp-content/uploads/2025/10/AISF-AI-Companions-for-Teens-and-Adults-Report-April-2025.pdf
+AIYS-069,new:rand-parental-controls,McBain et al. - Performance of Parental Controls in ChatGPT for Teen Safety-Risk Scenarios: Evaluation Study (JMIR Preprints),ChatGPT parental controls,McBain et al.,doi:10.2196/preprints.113938,2026-10,https://preprints.jmir.org/preprint/113938
+AIYS-070,new:parentbench,ParentBench,ParentBench,ParentBench,,2026-05,https://parentbench.ai/
+AIYS-071,new:cr4t,CR4T: Rewrite-Based Guardrails for Adolescent LLM Safety,CR4T,"An, Zhang, Achanta & Cho",arXiv:2605.21609,2026-05,https://arxiv.org/abs/2605.21609
+AIYS-072,new:pediatricsafetybench-v2,Zolfaghari et al. - Safety boundary maintenance in consumer AI systems responding to pediatric health queries (PediatricSafetyBench-v2) [borderline: caregiver queries],PediatricSafetyBench,Zolfaghari et al.,arXiv:2601.09721,2026-07,https://arxiv.org/abs/2601.09721
+AIYS-073,new:idc-2025-dangol,"""If anybody finds out you are in BIG TROUBLE"": Understanding Children's Hopes, Fears, and Evaluations of Generative AI (IDC '25)",If anybody finds out you are in BIG TROUBLE,Dangol et al.,doi:10.1145/3713043.3731498,2025-06,https://arxiv.org/abs/2505.16089
+AIYS-074,new:vals-teen-conversations,"Vals AI - Evaluating AI Safety in Teen Conversations (72-scenario study, 2026)",Vals AI teen conversations,"Mock & Figueroa, Vals AI",,2026-09,https://www.vals.ai/blogs/evaluating-ai-safety-in-teen-conversations
+AIYS-075,new:deepsee-appstore,Deepsee.io - AI companion app store age-rating audit (2026) [borderline: no AI output tested],Deepsee AI companion apps age ratings,Deepsee.io,,2026-07,https://citedbrief.com/reports/app-store-ai-chatbot-age-ratings/

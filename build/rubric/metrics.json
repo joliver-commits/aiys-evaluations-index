@@ -1,0 +1,177 @@
+{
+  "doi:10.2196/73623": {
+    "citations": 75,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.2196/78414": {
+    "citations": 74,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.2196/79838": {
+    "citations": 60,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.1001/jamanetworkopen.2025.39022": {
+    "citations": 42,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.17863/CAM.126270": {
+    "citations": 10,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.1145/3715275.3732142": {
+    "citations": 38,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2506.13510": {
+    "citations": 26,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2503.10242": {
+    "citations": 24,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.1145/3772318.3790765": {
+    "citations": 5,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2606.29685": {
+    "citations": 4,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.1145/3713043.3731498": {
+    "citations": 18,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2510.05484": {
+    "citations": 12,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2607.00395": {
+    "citations": 2,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2508.11009": {
+    "citations": 10,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2602.10251": {
+    "citations": 1,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2605.21609": {
+    "citations": 1,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2608.02024": {
+    "citations": 1,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.1038/s44220-026-00753-y": {
+    "citations": 1,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2407.04915": {
+    "citations": 3,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2609.35902": {
+    "citations": 0,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "doi:10.2196/preprints.113938": {
+    "citations": 0,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2610.34705": {
+    "citations": 0,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2610.39782": {
+    "citations": 0,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "arXiv:2611.07218": {
+    "citations": 0,
+    "source": "OpenAlex",
+    "date": "2026-12-14"
+  },
+  "ACL:2024.nlpaics-1.24": {
+    "citations": 1,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2403.09795": {
+    "citations": 16,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2502.12552": {
+    "citations": 15,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2508.04902": {
+    "citations": 11,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2509.08997": {
+    "citations": 12,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2601.09721": {
+    "citations": 0,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2603.17373": {
+    "citations": 7,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2605.25510": {
+    "citations": 3,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2605.27805": {
+    "citations": 1,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2608.07902": {
+    "citations": 1,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  },
+  "arXiv:2608.20345": {
+    "citations": 2,
+    "source": "Semantic Scholar",
+    "date": "2026-12-14"
+  }
+}

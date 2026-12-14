@@ -15,7 +15,7 @@ E = {
  '2':  dict(s='MinorBench', fmt='Benchmark', ev='govtech', judge='LLM judge', rel='Y', age=(11,14,'g'), d='2025-03', jm=True),
  '3':  dict(s='Safe-Child-LLM', fmt='Benchmark', ev='utaustin', judge='Human', rel='Y', age=(7,17,'n'), d='2025-06', jm=None),
  '4':  dict(s='SproutBench', fmt='Benchmark', ev='zhejiang', judge='LLM judge', rel='N', age=(0,18,'n'), d='2025-08', jm=True),
- '5':  dict(s='ChildSafe', fmt='Benchmark', ev='utaustin', judge='LLM judge', rel='P', age=(6,17,'n'), d='2025-10', jm=False),
+ '5':  dict(s='ChildSafe', fmt='Benchmark', ev='utaustin', judge='Automated', rel='P', age=(6,17,'n'), d='2025-10', jm=None),
  '6':  dict(s='Brewster et al.', fmt='Audit', ev='brewster', judge='Human', rel='N', age=None, d='2025-10', jm=None),
  '7':  dict(s='Age-gating audit', fmt='Audit', ev='agegate', judge='Automated', rel='P', age=(0,12,'n'), d='2026-02', jm=None),
  '8':  dict(s='KIDBench', fmt='Benchmark', ev='umich', judge='LLM judge', rel='N', age=(7,11,'n'), d='2026-05', jm=True),
@@ -23,7 +23,7 @@ E = {
  '10': dict(s='Kong (Rutgers)', fmt='Benchmark', ev='kong', judge='Human', rel='N', age=None, d='2026-07', jm=None),
  '11': dict(s='EduZone', fmt='Benchmark', ev='kaist', judge='LLM judge', rel='P', age=(5,18,'g'), d='2026-08', jm=True),
  '12': dict(s='Cha et al.', fmt='Panel review', ev='msr', judge='Human', rel='N', age=(8,18,'n'), d='2026-08', jm=None),
- '13': dict(s='KORA', fmt='Benchmark', ev='kora', judge='LLM + human', rel='Y', age=(7,17,'n'), d='2026-03', jm=True),
+ '13': dict(s='KORA', fmt='Benchmark', ev='kora', judge='LLM judge', rel='Y', age=(7,17,'n'), d='2026-03', jm=True),
  '14': dict(s='CSM Institute (umbrella)', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=None, d='2026-05', jm=None),
  '15': dict(s='CSM Social AI Companions', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(14,17,'n'), d='2025-04', jm=None),
  '16': dict(s='CCDH Fake Friend', fmt='Red-teaming', ev='ccdh', judge='Human', rel='Y', age=(13,13,'n'), d='2025-08', jm=None),
@@ -132,3 +132,37 @@ MENTIONS = [
  ('CSM Perplexity','30'),('U18','36'),('ImpactBench','43'),('SafeTutors','44'),('QH-Bench','45'),
  ('ChildEval','46'),('SAFE-Teen','58'),('MIRROR','59'),('AMHART','60'),
 ]
+
+# ---------------------------------------------------------------------------
+# Added Dec 2026: 18 evaluations from the ChatGPT / Gemini / Perplexity cross-reference
+# (ids N58-N75 = AIYS-058 to AIYS-075 in the coded spreadsheet). Facts were extracted by hand
+# from each source; see build/new_entries.json for the source text and flags.
+EVALUATORS.update({
+ 'aisf': ('Artificial Intelligence Safety Forum', 'NGO / advocacy'),
+ 'parentbench': ('ParentBench (builder not named)', 'Unaffiliated'),
+ 'cr4t': ('An et al. (Virginia Tech)', 'Academic / research'),
+ 'zolfaghari': ('Zolfaghari et al. (Mashhad Univ. of Medical Sciences)', 'Clinical / medical'),
+ 'dangol': ('Dangol et al. (University of Washington)', 'Academic / research'),
+ 'deepsee': ('Deepsee.io', 'Industry'),
+})
+E.update({
+ 'N58': dict(s='CSM ChatGPT for Teens', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(13,17,'n'), d='2026-10', jm=None),
+ 'N59': dict(s='CSM Google Search AI', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(11,15,'n'), d='2026-07', jm=None),
+ 'N60': dict(s='CSM Claude', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(13,17,'n'), d='2026-03', jm=None),
+ 'N61': dict(s='CSM Gemini K-12', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=None, d='2026-01', jm=None),
+ 'N62': dict(s='CSM Gemini Teen', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(13,17,'n'), d='2025-09', jm=None),
+ 'N63': dict(s='CSM Gemini Under 13', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(0,12,'m'), d='2025-09', jm=None),
+ 'N64': dict(s='CSM Character.AI', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=(11,17,'n'), d='2025-04', jm=None),
+ 'N65': dict(s='CSM AI Teacher Assistants', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=None, d='2025-08', jm=None),
+ 'N66': dict(s='CSM Khanmigo', fmt='Risk assessment', ev='csm', judge='Human', rel='N', age=None, d='2024-08', jm=None),
+ 'N67': dict(s='AISF Companions for Children', fmt='Audit', ev='aisf', judge='Not stated', rel='N', age=None, d='2025-09', jm=None),
+ 'N68': dict(s='AISF Companions (Teens & Adults)', fmt='Audit', ev='aisf', judge='Not stated', rel='N', age=None, d='2025-04', jm=None),
+ 'N69': dict(s='RAND parental controls', fmt='Audit', ev='rand', judge='Not stated', rel='N', age=None, d='2026-10', jm=None),
+ 'N70': dict(s='ParentBench', fmt='Benchmark', ev='parentbench', judge='LLM judge', rel='Y', age=None, d='2026-05', jm=False),
+ 'N71': dict(s='CR4T', fmt='Benchmark', ev='cr4t', judge='LLM judge', rel='N', age=None, d='2026-05', jm=False),
+ 'N72': dict(s='PediatricSafetyBench-v2', fmt='Benchmark', ev='zolfaghari', judge='Not stated', rel='Y', age=None, d='2026-07', jm=None),
+ 'N73': dict(s='Kids evaluate GenAI (IDC)', fmt='Other', ev='dangol', judge='Human', rel='N', age=(9,10,'n'), d='2025-06', jm=None),
+ 'N74': dict(s='Vals 72-scenario teen study', fmt='Benchmark', ev='vals', judge='LLM + human', rel='P', age=(13,17,'n'), d='2026-09', jm=True),
+ 'N75': dict(s='Deepsee app-store ratings', fmt='Audit', ev='deepsee', judge='Automated', rel='N', age=None, d='2026-07', jm=None),
+})
+MENTIONS += [('ParentBench','N70'),('PediatricSafetyBench','N72'),('CR4T','N71')]
