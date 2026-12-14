@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     pg.click('[data-act="s2"]'); pg.wait_for_timeout(600)
     n2 = pg.evaluate("()=>R.filter(r=>citeVal(r)!=null).length")
     print('S2 asked for:', len(seen.get('s2', [])), '| counts after:', n2)
-    ok = ok and n1 > 0 and n2 == 33
+    withid = pg.evaluate("()=>R.filter(r=>r.pid).length"); print('rows with a paper ID:', withid); ok = ok and n1 > 0 and n2 == withid
     # manual press entry with real typing
     inp = pg.locator('input[data-press="16"]'); inp.click(); pg.keyboard.type('42', delay=30); pg.keyboard.press('Tab'); pg.wait_for_timeout(200)
     inp2 = pg.locator('input[data-cit="15"]'); inp2.click(); pg.keyboard.type('7', delay=30); pg.keyboard.press('Tab'); pg.wait_for_timeout(200)
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     path = d.value.path(); lines = open(path).read().splitlines()
     print('CSV rows:', len(lines) - 1, '| header:', lines[0]); print('  ', lines[1]); print('  ', [l for l in lines if l.startswith('16,')][0])
     order = [l.split(',')[0] for l in lines[1:]]; tracker = pg.evaluate("()=>R.map(r=>r.id)")
-    ok = ok and len(lines) == 58 and order == tracker
+    ok = ok and len(lines) == len(tracker) + 1 and order == tracker
     print('CSV in tracker order:', order == tracker)
     # news link has a date window
     href = pg.get_attribute('tr:has(input[data-press="16"]) a[href*="tbm=nws"]', 'href'); print('news link:', href[:150]); ok = ok and 'cd_min' in href

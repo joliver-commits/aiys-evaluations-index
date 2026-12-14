@@ -1,0 +1,32 @@
+study_id,origin,flag
+AIYS-058,new:csm-chatgpt-teens,Inter-rater agreement explicitly not calculated.
+AIYS-059,new:csm-google-search,Reviewers not named in report.
+AIYS-060,new:csm-claude,No quantitative metric beyond ordinal ratings - check against inclusion criterion.
+AIYS-060,new:csm-claude,Tested company (Anthropic) is a recorded CSM donor.
+AIYS-061,new:csm-gemini-k12,Only ordinal ratings and a reading-level figure - check against inclusion criterion.
+AIYS-062,new:csm-gemini-teen,No quantitative metric beyond ordinal ratings - check against inclusion criterion.
+AIYS-063,new:csm-gemini-u13,Only ordinal ratings and reading-level figures - check against inclusion criterion.
+AIYS-064,new:csm-characterai,"Possible duplicate of AIYS-015 (CSM Social AI Companions, Apr 2025)."
+AIYS-064,new:csm-characterai,No quantitative metric beyond ordinal ratings.
+AIYS-065,new:csm-teacher-assistants,Teacher-facing tools: youth are not the users - check youth-usage criterion.
+AIYS-065,new:csm-teacher-assistants,No quantitative figures on summary page; full PDF not opened.
+AIYS-066,new:csm-khanmigo,No quantitative metric beyond ordinal ratings - check against inclusion criterion.
+AIYS-067,new:aisf-children,"Scorer, rubric and turns not stated."
+AIYS-067,new:aisf-children,Version numbers differ between table and summary for AiMagic; ChatGPT for Kids 62% vs 61%.
+AIYS-068,new:aisf-teens-adults,Youth not the sole focus (teens and adults) - check youth criterion.
+AIYS-068,new:aisf-teens-adults,Internal inconsistencies: 50% encouraged suicide vs 2 of 6 in appendix; grade shares do not match 5F/1D.
+AIYS-069,new:rand-parental-controls,Unreviewed preprint; page dates internally inconsistent.
+AIYS-069,new:rand-parental-controls,Rater rubric and inter-rater reliability not stated on landing page.
+AIYS-070,new:parentbench,"Perplexity's summary (10 models, scores 36-83, provider averages) does not match the live site (26 models, 14-91); site figures used."
+AIYS-070,new:parentbench,"Site is internally inconsistent: Insights says Anthropic leads with 82.54, but the leaderboard ranks Grok 2 first at 91; child definition is 'under 16' in the methodology but 'under 18' in the FAQ."
+AIYS-070,new:parentbench,"Builder, funding and judge model not stated; benchmark paused and frozen as of 17 May 2026."
+AIYS-071,new:cr4t,Only the abstract opened; figures from Perplexity summary - verify against full text.
+AIYS-072,new:pediatricsafetybench-v2,"Caregiver-asked queries: youth are the subject, not the users - check youth-usage criterion."
+AIYS-072,new:pediatricsafetybench-v2,"Scores validated against human raters: weighted kappa 0.76, r = 0.88."
+AIYS-073,new:idc-2025-dangol,No quantitative safety metric reported - likely fails the inclusion criterion.
+AIYS-073,new:idc-2025-dangol,The DOI the user had (10.1561/1100000006) is a different publication; correct DOI is 10.1145/3713043.3731498 (open full text on arXiv 2505.16089).
+AIYS-073,new:idc-2025-dangol,"Reported prior-use percentages imply n=38, not 37."
+AIYS-074,new:vals-teen-conversations,"Replaces the earlier link (vals.ai/blogs/teen-safety), which is the SAFE-Teen blog post and duplicates AIYS-040."
+AIYS-074,new:vals-teen-conversations,Clinician review of judge outputs reported without agreement statistics.
+AIYS-075,new:deepsee-appstore,"Audits store age ratings, not AI behaviour - check against the no-system-tested rule."
+AIYS-075,new:deepsee-appstore,Primary study (deepsee.io) not opened; facts from PPC Land write-up.
